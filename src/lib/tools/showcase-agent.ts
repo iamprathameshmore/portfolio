@@ -140,13 +140,42 @@ function runStrixShowcaseAgent() {
     } catch { return ""; }
   };
 
+  const addPage = (url: string) => {
+    const next = canonical(url);
+    if (next && !visited.has(next) && !queue.includes(next) && queue.length + visited.size < MAX_PAGES) queue.push(next);
+  };
+
   const collectLinks = (doc: Document) => {
     const links = Array.from(doc.querySelectorAll<HTMLAnchorElement>("a[href]"))
-      .filter(link => isVisible(link) && !link.hasAttribute("download") && link.target !== "_blank")
+      .filter(link => isVisible(link) && !link.hasAttribute("download"))
       .map(link => canonical(link.href))
       .filter(Boolean);
-    for (const link of links) {
-      if (!visited.has(link) && !queue.includes(link) && queue.length + visited.size < MAX_PAGES) queue.push(link);
+    for (const link of links) addPage(link);
+  };
+
+  const collectSitemaps = async () => {
+    const pending = [origin + "/sitemap.xml", origin + "/sitemap-index.xml"];
+    const checked = new Set<string>();
+    while (pending.length && checked.size < 8 && !stopped) {
+      const sitemapUrl = pending.shift()!;
+      if (checked.has(sitemapUrl)) continue;
+      checked.add(sitemapUrl);
+      try {
+        const response = await fetch(sitemapUrl, { credentials: "same-origin" });
+        if (!response.ok) continue;
+        const xml = new DOMParser().parseFromString(await response.text(), "application/xml");
+        if (xml.querySelector("parsererror")) continue;
+        for (const node of Array.from(xml.querySelectorAll("loc"))) {
+          const loc = node.textContent?.trim();
+          if (!loc) continue;
+          const parsed = new URL(loc, origin);
+          if (parsed.origin !== origin) continue;
+          if (/sitemap.*\.xml$/i.test(parsed.pathname)) pending.push(parsed.href);
+          else addPage(parsed.href);
+        }
+      } catch {
+        // Missing or blocked sitemaps do not prevent normal link discovery.
+      }
     }
   };
 
@@ -206,6 +235,10 @@ function runStrixShowcaseAgent() {
         } catch {}
         await delay(WAIT_AFTER_CLICK);
         try {
+          const updatedDoc = frame.contentDocument;
+          if (updatedDoc) collectLinks(updatedDoc);
+        } catch {}
+        try {
           const currentHref = frame.contentWindow?.location.href || "";
           if (currentHref && new URL(currentHref).origin !== origin) break;
           if (currentHref && canonical(currentHref) && canonical(currentHref) !== page) {
@@ -226,8 +259,12 @@ function runStrixShowcaseAgent() {
     }
   };
 
-  update("Running", "Starting from " + window.location.hostname);
-  void run();
+  update("Scanning sitemap", "Looking for sitemap.xml and sitemap-index.xml on " + window.location.hostname);
+  void (async () => {
+    await collectSitemaps();
+    update("Running", "Starting page and link discovery on " + window.location.hostname);
+    await run();
+  })();
 }
 
 export const STRIX_SHOWCASE_BOOKMARKLET =
