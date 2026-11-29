@@ -15,7 +15,7 @@ import WebsiteDemoStudio from "../../components/tools/WebsiteDemoStudio";
       <header class="max-w-4xl space-y-4 border-b border-border pb-8">
         <p class="editorial-meta text-primary">Strix Free Tools / Video &amp; Media</p>
         <h1 class="editorial-serif type-display-lg">Website Demo Video Generator</h1>
-        <p class="body-large max-w-3xl text-muted-foreground">Enter a website URL, share its browser tab, and record a product walkthrough. Choose a format for landscape, portrait, square and social video destinations. Your recording stays in your browser.</p>
+        <p class="body-large max-w-3xl text-muted-foreground">Preview a website URL in an iframe, check whether its document is accessible, and record a browser tab when needed. Choose a format for landscape, portrait, square and social video destinations. Your recording stays in your browser.</p>
         <div class="flex flex-wrap gap-2 font-mono text-[9px] uppercase tracking-[.14em] text-muted-foreground">
           <span class="border border-border px-3 py-2">Free to use</span>
           <span class="border border-border px-3 py-2">No account</span>
@@ -26,12 +26,12 @@ import WebsiteDemoStudio from "../../components/tools/WebsiteDemoStudio";
       <WebsiteDemoStudio client:load />
       <article class="prose max-w-none border-t border-border pt-8">
         <h2>How it works</h2>
-        <p>Enter a website address and open it in a new tab. Select an aspect ratio and start recording, then choose the website tab in the browser's share picker. Run the saved Showcase Agent bookmark in that tab. The agent checks the site's sitemap and same-origin links, visits discovered pages, and triggers safe visible controls and menus sequentially. Stop recording when the showcase is complete and download the video.</p>
+        <p>Enter a website address to load an embedded preview. The tool checks whether the browser permits access to the iframe document. If the target is cross-origin, the preview may still display, but the browser will block DOM inspection and automated interaction. You can open the website in a separate tab, optionally run the same-origin Showcase Agent bookmark there, and record that tab with the browser's screen-capture permission.</p>
         <h3>Browser-only processing</h3>
         <p>Screen capture and recording use the browser's native display-capture and MediaRecorder APIs. The website URL and recording are not sent to a Strix backend. The browser will ask you to explicitly select what to share.</p>
-        <h3>Important limitations</h3>
+        <h3>Iframe and redirect limitations</h3><p>Redirects are followed by the browser while loading the iframe. The tool cannot reliably read the final destination URL after a cross-origin redirect because the same-origin policy blocks access. Websites may also prohibit embedding with X-Frame-Options or Content-Security-Policy frame-ancestors. A successful iframe load event does not prove that the document is inspectable. The status indicator therefore distinguishes an accessible document from a preview-only page.</p><h3>Video capture and limitations</h3>
         <p>The shared tab is rendered through a local canvas at the selected output dimensions, using a centered cover crop. Content near the edges can be cropped. The exported recording is WebM. The Showcase Agent inspects up to 100 same-origin pages per run using sitemap entries and links it can discover in the page DOM. It skips forms, submission controls, and common destructive or commerce actions.</p>
-        <p>The Showcase Agent uses a same-origin iframe to inspect pages. Pages that block framing with CSP or X-Frame-Options, cross-origin destinations, pages not listed in a sitemap or discovered links, and controls that require complex authentication or custom interactions may be skipped. This is a best-effort browser-only showcase, not a guaranteed full crawl. Use a recent desktop browser with screen-capture and bookmarklet support.</p>
+        <p>The embedded preview is diagnostic; it does not automatically crawl or record an arbitrary external website. The optional Showcase Agent runs in the target website tab and uses same-origin browser access. Pages that block framing with CSP or X-Frame-Options, cross-origin destinations, pages not listed in a sitemap or discovered links, and controls that require complex authentication or custom interactions may be skipped. This is a best-effort browser-only showcase, not a guaranteed full crawl. Use a recent desktop browser with screen-capture and bookmarklet support.</p>
       </article>
       <div class="border border-border bg-surface-warm p-5 sm:flex sm:items-center sm:justify-between sm:gap-6">
         <div><p class="editorial-meta text-primary">Built by Strix</p><p class="mt-2 text-sm text-muted-foreground">Need a custom product walkthrough or interactive product experience?</p></div>
