@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Download, MonitorPlay, Play, Radio, ShieldCheck, Square, Video } from "lucide-react";
+import { Download, MonitorPlay, Radio, ShieldCheck, Square } from "lucide-react";
 
 type Ratio = { id: string; label: string; width: number; height: number; hint: string };
 const RATIOS: Ratio[] = [
@@ -35,7 +35,6 @@ export default function WebsiteDemoStudio() {
   const [recordingUrl, setRecordingUrl] = useState("");
   const [duration, setDuration] = useState(0);
   const [includeAudio, setIncludeAudio] = useState(true);
-  const [isSecure, setIsSecure] = useState(true);
   const streamRef = useRef<MediaStream | null>(null);
   const recorderRef = useRef<MediaRecorder | null>(null);
   const chunksRef = useRef<BlobPart[]>([]);
