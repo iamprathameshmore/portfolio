@@ -4,7 +4,7 @@ import ToolWorkspace from "../../components/tools/ToolWorkspace";
 import { tools } from "../../features/tools/tools";
 
 export function getStaticPaths() {
-  return tools.map((tool) => ({ params: { slug: tool.slug }, props: { tool } }));
+  return tools.filter((tool) => tool.operation !== "website-demo").map((tool) => ({ params: { slug: tool.slug }, props: { tool } }));
 }
 
 const { tool } = Astro.props;
