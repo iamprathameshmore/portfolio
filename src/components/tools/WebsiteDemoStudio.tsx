@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { Download, MonitorPlay, Radio, ShieldCheck, Square } from "lucide-react";
+import { Download, MonitorPlay, Radio, ShieldCheck, Square, Copy, ListTree } from "lucide-react";
+import { STRIX_SHOWCASE_BOOKMARKLET } from "../../lib/tools/showcase-agent";
 
 type Ratio = { id: string; label: string; width: number; height: number; hint: string };
 const RATIOS: Ratio[] = [
@@ -32,6 +33,7 @@ export default function WebsiteDemoStudio() {
   const [quality, setQuality] = useState("high");
   const [status, setStatus] = useState("idle");
   const [message, setMessage] = useState("");
+  const [agentCopied, setAgentCopied] = useState(false);
   const [recordingUrl, setRecordingUrl] = useState("");
   const [duration, setDuration] = useState(0);
   const [includeAudio, setIncludeAudio] = useState(true);
@@ -52,6 +54,16 @@ export default function WebsiteDemoStudio() {
     streamRef.current?.getTracks().forEach(track => track.stop());
     recorderRef.current?.state === "recording" && recorderRef.current.stop();
   }, []);
+
+  const copyShowcaseAgent = async () => {
+    try {
+      await navigator.clipboard.writeText(STRIX_SHOWCASE_BOOKMARKLET);
+      setAgentCopied(true);
+      setMessage("Showcase bookmarklet copied. Save it as a browser bookmark, then open your website and run that bookmark.");
+    } catch {
+      setMessage("Clipboard access is unavailable. Open this page in a secure browser context and try again.");
+    }
+  };
 
   const openWebsite = () => {
     setMessage("");
@@ -212,7 +224,17 @@ export default function WebsiteDemoStudio() {
           </div>
         </label>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] text-muted-foreground">
-          <span>HTTP / HTTPS</span><span>·</span><span>Public or authenticated pages</span><span>·</span><span>Capture by browser permission</span>
+          <span>HTTP / HTTPS</span><span>·</span><span>Same-origin page discovery</span><span>·</span><span>Capture by browser permission</span>
+        </div>
+        <div className="border border-border bg-surface-warm p-4">
+          <div className="flex items-start gap-3">
+            <ListTree className="mt-0.5 size-5 shrink-0 text-primary"/>
+            <div className="min-w-0 flex-1">
+              <p className="text-sm font-semibold">Install the Showcase Agent</p>
+              <p className="mt-1 text-xs leading-relaxed text-muted-foreground">Copy the browser bookmarklet, save it as a bookmark URL, then open the target website and run the bookmark. It will discover same-origin links and showcase safe buttons inside the website tab.</p>
+              <button type="button" onClick={copyShowcaseAgent} className="mt-3 inline-flex min-h-10 items-center gap-2 border border-primary px-4 text-xs font-semibold text-primary hover:bg-primary/5"><Copy className="size-3.5"/>{agentCopied ? "Bookmarklet copied" : "Copy showcase bookmarklet"}</button>
+            </div>
+          </div>
         </div>
         {normalUrl && <p className="break-all border-l-2 border-primary pl-3 text-xs text-muted-foreground">Selected website: {normalUrl}</p>}
       </div>
@@ -243,7 +265,7 @@ export default function WebsiteDemoStudio() {
         <div className="flex items-center justify-between"><h2 className="editorial-serif text-3xl">Recording</h2><span className={"inline-flex items-center gap-2 font-mono text-[10px] uppercase " + (isRecording ? "text-red-400" : "text-[#aaa39a]")}><span className={"size-2 rounded-full " + (isRecording ? "animate-pulse bg-red-500" : "bg-[#77716a]")}/>{isRecording ? "Live" : status === "complete" ? "Ready" : "Standby"}</span></div>
         <div className="border border-white/15 bg-white/5 p-5 text-center"><p className="font-mono text-4xl tabular-nums">{formatTime(duration)}</p><p className="mt-2 text-[10px] uppercase tracking-[.18em] text-white/50">{selected.id} · {selected.width} × {selected.height}</p></div>
         {isRecording ? <button type="button" onClick={stopRecording} className="inline-flex min-h-12 w-full items-center justify-center gap-2 bg-red-600 px-4 text-sm font-semibold text-white hover:bg-red-500"><Square className="size-4 fill-current"/>Stop recording</button> : <button type="button" onClick={startRecording} className="inline-flex min-h-12 w-full items-center justify-center gap-2 bg-[#f7931e] px-4 text-sm font-semibold text-[#21170e] hover:bg-[#ffa640]"><Radio className="size-4"/>{status === "complete" ? "Record again" : "Share website tab & record"}</button>}
-        <p className="text-[11px] leading-relaxed text-white/55">The browser opens its native share picker. Select the tab containing your website. You can stop sharing at any time.</p>
+        <p className="text-[11px] leading-relaxed text-white/55">Start recording and select the website tab. Then run the saved Showcase Agent bookmark in that tab. The agent visits discovered pages and triggers safe visible buttons while the tab is being recorded.</p>
         {recordingUrl && <div className="space-y-3 border-t border-white/15 pt-4"><video src={recordingUrl} controls playsInline className="max-h-64 w-full border border-white/15 bg-black"/><button type="button" onClick={download} className="inline-flex min-h-11 w-full items-center justify-center gap-2 border border-[#f7931e] text-sm font-semibold text-[#f7931e] hover:bg-[#f7931e]/10"><Download className="size-4"/>Download WebM demo</button></div>}
         {message && <p role="status" className="border-t border-white/15 pt-3 text-xs leading-relaxed text-white/70">{message}</p>}
         <button type="button" onClick={reset} disabled={isRecording} className="text-xs text-white/50 underline underline-offset-4 hover:text-white disabled:opacity-30">Reset project</button>
