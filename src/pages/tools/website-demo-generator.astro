@@ -26,12 +26,12 @@ import WebsiteDemoStudio from "../../components/tools/WebsiteDemoStudio";
       <WebsiteDemoStudio client:load />
       <article class="prose max-w-none border-t border-border pt-8">
         <h2>How it works</h2>
-        <p>Enter a website address and open it in a new tab. Return to this tool, select an aspect ratio, and grant permission to share the website tab. Navigate through the pages and interactions you want to demonstrate, then stop recording and download the resulting video.</p>
+        <p>Enter a website address and open it in a new tab. Select an aspect ratio and start recording, then choose the website tab in the browser's share picker. Run the saved Showcase Agent bookmark in that tab. The agent checks the site's sitemap and same-origin links, visits discovered pages, and triggers safe visible controls and menus sequentially. Stop recording when the showcase is complete and download the video.</p>
         <h3>Browser-only processing</h3>
         <p>Screen capture and recording use the browser's native display-capture and MediaRecorder APIs. The website URL and recording are not sent to a Strix backend. The browser will ask you to explicitly select what to share.</p>
         <h3>Important limitations</h3>
-        <p>Browsers control the actual capture dimensions and available audio tracks. Aspect-ratio options define the intended publishing format, but this browser-native recorder does not guarantee exact pixel dimensions or automatically crop every source to that ratio. The exported recording is WebM; MP4 conversion and guaranteed ratio-specific rendering would require an additional in-browser video rendering pipeline.</p>
-        <p>Some websites prevent embedding, but opening the website in its own tab and sharing that tab avoids relying on an iframe. Use a recent desktop browser with screen-capture support for the most reliable experience.</p>
+        <p>The shared tab is rendered through a local canvas at the selected output dimensions, using a centered cover crop. Content near the edges can be cropped. The exported recording is WebM. The Showcase Agent inspects up to 100 same-origin pages per run using sitemap entries and links it can discover in the page DOM. It skips forms, submission controls, and common destructive or commerce actions.</p>
+        <p>The Showcase Agent uses a same-origin iframe to inspect pages. Pages that block framing with CSP or X-Frame-Options, cross-origin destinations, pages not listed in a sitemap or discovered links, and controls that require complex authentication or custom interactions may be skipped. This is a best-effort browser-only showcase, not a guaranteed full crawl. Use a recent desktop browser with screen-capture and bookmarklet support.</p>
       </article>
       <div class="border border-border bg-surface-warm p-5 sm:flex sm:items-center sm:justify-between sm:gap-6">
         <div><p class="editorial-meta text-primary">Built by Strix</p><p class="mt-2 text-sm text-muted-foreground">Need a custom product walkthrough or interactive product experience?</p></div>
