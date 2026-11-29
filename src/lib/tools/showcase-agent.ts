@@ -13,7 +13,7 @@ function runStrixShowcaseAgent() {
   }
 
   const origin = window.location.origin;
-  const MAX_PAGES = 30;
+  const MAX_PAGES = 100;
   const WAIT_AFTER_LOAD = 1100;
   const WAIT_AFTER_CLICK = 850;
   const SKIP_LABEL = /delete|remove|logout|log out|sign out|purchase|buy now|pay now|checkout|place order|submit|send message|send request|confirm|unsubscribe|cancel subscription|book now|transfer|publish|save changes|add to cart|add to bag|subscribe|free trial|upgrade|donate|tip now|apply now|accept offer/i;
