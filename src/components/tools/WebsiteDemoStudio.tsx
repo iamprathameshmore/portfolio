@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Download, MonitorPlay, Radio, ShieldCheck, Square, Copy, ListTree } from "lucide-react";
+import { Download, MonitorPlay, Radio, ShieldCheck, Square, Copy, ListTree, ExternalLink, Globe, AlertTriangle, CheckCircle2 } from "lucide-react";
 import { STRIX_SHOWCASE_BOOKMARKLET } from "../../lib/tools/showcase-agent";
 
 type Ratio = { id: string; label: string; width: number; height: number; hint: string };
@@ -29,6 +29,9 @@ function getRecorderMimeType(): string {
 export default function WebsiteDemoStudio() {
   const [url, setUrl] = useState("");
   const [normalUrl, setNormalUrl] = useState("");
+  const [iframeUrl, setIframeUrl] = useState("");
+  const [iframeStatus, setIframeStatus] = useState<"idle" | "loading" | "inspectable" | "preview-only" | "error">("idle");
+  const iframeRef = useRef<HTMLIFrameElement | null>(null);
   const [ratio, setRatio] = useState("16:9");
   const [quality, setQuality] = useState("high");
   const [status, setStatus] = useState("idle");
@@ -70,12 +73,38 @@ export default function WebsiteDemoStudio() {
     try {
       const next = normaliseUrl(url);
       setNormalUrl(next);
-      window.open(next, "_blank", "noopener,noreferrer");
+      setIframeStatus("loading");
+      setIframeUrl(next);
       setStatus("ready");
-      setMessage("Website opened in a new tab. Return here and choose Share website tab to capture it.");
+      setMessage("Loading the website in the embedded preview and checking whether browser security permits document inspection.");
     } catch (error) {
       setStatus("error");
       setMessage(error instanceof Error ? error.message : "Could not open this URL.");
+    }
+  };
+
+  const openInNewTab = () => {
+    if (!normalUrl) return;
+    window.open(normalUrl, "_blank", "noopener,noreferrer");
+  };
+
+  const handleIframeLoad = () => {
+    const frame = iframeRef.current;
+    if (!frame) return;
+    try {
+      const frameWindow = frame.contentWindow;
+      const frameDocument = frame.contentDocument;
+      const finalUrl = frameWindow?.location.href;
+      if (frameDocument?.body && finalUrl && new URL(finalUrl).origin === window.location.origin) {
+        setIframeStatus("inspectable");
+        setMessage("The iframe document is accessible because it shares the Strix website origin. This does not grant access to arbitrary external websites.");
+      } else {
+        setIframeStatus("preview-only");
+        setMessage("The preview loaded, but its document is not accessible from Strix. Cross-origin browser security prevents DOM inspection and automated interaction.");
+      }
+    } catch {
+      setIframeStatus("preview-only");
+      setMessage("The browser loaded the iframe event but blocked document access. The page is cross-origin or its frame policy prevented inspection.");
     }
   };
 
@@ -196,6 +225,8 @@ export default function WebsiteDemoStudio() {
     setRecordingUrl("");
     setUrl("");
     setNormalUrl("");
+    setIframeUrl("");
+    setIframeStatus("idle");
     setDuration(0);
     setStatus("idle");
     setMessage("");
@@ -220,7 +251,7 @@ export default function WebsiteDemoStudio() {
           <span className="text-xs font-semibold text-muted-foreground">Website URL</span>
           <div className="flex flex-col gap-2 sm:flex-row">
             <input value={url} onChange={event => setUrl(event.target.value)} onKeyDown={event => { if (event.key === "Enter") openWebsite(); }} type="url" inputMode="url" placeholder="https://yourwebsite.com" className="min-h-12 min-w-0 flex-1 border border-border bg-background px-4 text-sm outline-none transition-colors focus:border-primary"/>
-            <button type="button" onClick={openWebsite} className="inline-flex min-h-12 items-center justify-center gap-2 border border-primary bg-primary px-5 text-sm font-semibold text-primary-foreground hover:opacity-90"><MonitorPlay className="size-4"/>Open website</button>
+            <button type="button" onClick={openWebsite} className="inline-flex min-h-12 items-center justify-center gap-2 border border-primary bg-primary px-5 text-sm font-semibold text-primary-foreground hover:opacity-90"><MonitorPlay className="size-4"/>Load preview</button>
           </div>
         </label>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] text-muted-foreground">
@@ -236,12 +267,23 @@ export default function WebsiteDemoStudio() {
             </div>
           </div>
         </div>
-        {normalUrl && <p className="break-all border-l-2 border-primary pl-3 text-xs text-muted-foreground">Selected website: {normalUrl}</p>}
+        {normalUrl && <div className="space-y-3 border border-border p-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex min-w-0 items-center gap-2 text-xs">
+              {iframeStatus === "inspectable" ? <CheckCircle2 className="size-4 shrink-0 text-green-600"/> : iframeStatus === "preview-only" ? <AlertTriangle className="size-4 shrink-0 text-amber-600"/> : <Globe className="size-4 shrink-0 text-primary"/>}
+              <span className="font-semibold">{iframeStatus === "loading" ? "Loading website…" : iframeStatus === "inspectable" ? "DOM access available" : iframeStatus === "preview-only" ? "Preview only · DOM access blocked" : iframeStatus === "error" ? "Preview unavailable" : "Website preview"}</span>
+            </div>
+            <button type="button" onClick={openInNewTab} className="inline-flex items-center gap-1 text-[11px] text-primary underline underline-offset-4"><ExternalLink className="size-3"/>Open in new tab</button>
+          </div>
+          <p className="break-all text-[10px] text-muted-foreground">{normalUrl}</p>
+          {iframeUrl && <iframe ref={iframeRef} key={iframeUrl} src={iframeUrl} title="Website preview" onLoad={handleIframeLoad} onError={() => setIframeStatus("error")} referrerPolicy="strict-origin-when-cross-origin" className="h-[420px] w-full border border-border bg-white"/>}
+          <p className="text-[11px] leading-relaxed text-muted-foreground">A page can be visible in this preview while its DOM remains inaccessible. External websites are cross-origin relative to strix.website, even when they redirect within their own domain. X-Frame-Options or Content-Security-Policy may also prevent embedding.</p>
+        </div>}
       </div>
       <div className="space-y-4 border border-border bg-surface-warm p-5">
         <p className="font-mono text-[10px] uppercase tracking-[.2em] text-primary">Capture workflow</p>
-        {["Enter a website URL", "Open it in a browser tab", "Share that tab to start recording", "Run the Showcase Agent bookmark"].map((item, index) => <div key={item} className="flex items-start gap-3"><span className="grid size-6 shrink-0 place-items-center border border-border font-mono text-[10px] text-primary">{String(index + 1).padStart(2, "0")}</span><p className="pt-1 text-xs leading-relaxed text-muted-foreground">{item}</p></div>)}
-        <p className="border-t border-border pt-4 text-[11px] leading-relaxed text-muted-foreground">Tip: close unrelated tabs and hide personal notifications before sharing your screen.</p>
+        {["Enter a website URL", "Load the embedded preview and check access", "Open the website separately if required", "Share the tab and run the optional same-origin agent"].map((item, index) => <div key={item} className="flex items-start gap-3"><span className="grid size-6 shrink-0 place-items-center border border-border font-mono text-[10px] text-primary">{String(index + 1).padStart(2, "0")}</span><p className="pt-1 text-xs leading-relaxed text-muted-foreground">{item}</p></div>)}
+        <p className="border-t border-border pt-4 text-[11px] leading-relaxed text-muted-foreground">The iframe check is diagnostic only. Cross-origin websites cannot be automatically explored by this frontend-only page; browser tab capture still requires explicit user permission.</p>
       </div>
     </section>
 
