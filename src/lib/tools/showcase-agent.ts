@@ -16,14 +16,13 @@ function runStrixShowcaseAgent() {
   const MAX_PAGES = 30;
   const WAIT_AFTER_LOAD = 1100;
   const WAIT_AFTER_CLICK = 850;
-  const SKIP_LABEL = /delete|remove|logout|log out|sign out|purchase|buy now|pay now|checkout|place order|submit|send message|send request|confirm|unsubscribe|cancel subscription|book now|transfer|publish|save changes/i;
+  const SKIP_LABEL = /delete|remove|logout|log out|sign out|purchase|buy now|pay now|checkout|place order|submit|send message|send request|confirm|unsubscribe|cancel subscription|book now|transfer|publish|save changes|add to cart|add to bag|subscribe|free trial|upgrade|donate|tip now|apply now|accept offer/i;
   const queue: string[] = [window.location.href];
   const visited = new Set<string>();
   let stopped = false;
   let paused = false;
   let currentPage = "";
   let completedActions = 0;
-  let totalActions = 0;
 
   const frame = document.createElement("iframe");
   frame.title = "Strix website showcase preview";
@@ -159,7 +158,7 @@ function runStrixShowcaseAgent() {
     if ((element as HTMLButtonElement).disabled || element.getAttribute("aria-disabled") === "true") return false;
     const label = safeLabel(element);
     if (!label || SKIP_LABEL.test(label)) return false;
-    if (element.closest("[data-strix-showcase-ignore]")) return false;
+    if (element.closest("[data-strix-showcase-ignore], form")) return false;
     return true;
   });
 
@@ -187,7 +186,6 @@ function runStrixShowcaseAgent() {
       }
       collectLinks(doc);
       const buttons = collectButtons(doc);
-      totalActions += buttons.length;
       update("Showcasing page", page);
       for (let index = 0; index < buttons.length && !stopped; index++) {
         while (paused && !stopped) await delay(200);
