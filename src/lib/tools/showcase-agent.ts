@@ -214,19 +214,20 @@ function runStrixShowcaseAgent() {
         continue;
       }
       collectLinks(doc);
-      const buttons = collectButtons(doc);
-      update("Showcasing page", page);
-      for (let index = 0; index < buttons.length && !stopped; index++) {
+      const initialButtons = collectButtons(doc);
+      const interacted = new WeakSet<Element>();
+      update("Showcasing page", page + " · " + initialButtons.length + " visible controls found");
+      for (let index = 0; index < 60 && !stopped; index++) {
         while (paused && !stopped) await delay(200);
         if (stopped) break;
         let currentDoc: Document | null = null;
         try { currentDoc = frame.contentDocument; } catch {}
         if (!currentDoc?.body) break;
-        const candidates = collectButtons(currentDoc);
-        const button = candidates[index];
-        if (!button || !button.isConnected) continue;
+        const button = collectButtons(currentDoc).find(candidate => !interacted.has(candidate));
+        if (!button || !button.isConnected) break;
+        interacted.add(button);
         const label = safeLabel(button);
-        update("Interaction " + (index + 1) + " / " + buttons.length, page + " · " + label);
+        update("Interaction " + (index + 1), page + " · " + label);
         try {
           button.scrollIntoView({ behavior: "smooth", block: "center" });
           await delay(350);
