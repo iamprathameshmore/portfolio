@@ -18,7 +18,7 @@ export default function ToolsDirectory() {
         <h1 className="editorial-serif type-display-lg">Small utilities.<br /><span className="italic text-primary">Useful work.</span></h1>
         <p className="body-large max-w-3xl text-muted-foreground">Practical browser-based tools for developers, product teams and people building for the web. Work with your data locally, without creating an account.</p>
         <div className="flex flex-wrap gap-3 font-mono text-[10px] uppercase tracking-[.16em] text-muted-foreground">
-          <span className="border border-border px-3 py-2">25 tools</span><span className="border border-border px-3 py-2">Browser-based</span><span className="border border-border px-3 py-2">No account required</span>
+          <span className="border border-border px-3 py-2">{tools.length} tools</span><span className="border border-border px-3 py-2">Browser-based</span><span className="border border-border px-3 py-2">No account required</span>
         </div>
       </header>
       <div className="grid gap-10 lg:grid-cols-[15rem_1fr]">
