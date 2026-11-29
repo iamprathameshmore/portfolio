@@ -1,0 +1,71 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ToolWorkspace from "../../components/tools/ToolWorkspace";
+import { tools } from "../../features/tools/tools";
+
+export function getStaticPaths() {
+  return tools.map((tool) => ({ params: { slug: tool.slug }, props: { tool } }));
+}
+
+const { tool } = Astro.props;
+const related = tools.filter((item) => item.category === tool.category && item.slug !== tool.slug).slice(0, 4);
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: tool.name,
+  applicationCategory: "DeveloperApplication",
+  operatingSystem: "Any",
+  description: tool.description,
+  url: "https://strix.website/tools/" + tool.slug + "/",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }
+};
+---
+<BaseLayout
+  title={tool.name + " — Free Online Tool | Strix"}
+  description={tool.description + " Free, browser-based and no account required."}
+  canonical={"/tools/" + tool.slug + "/"}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <section class="section-space">
+    <div class="strix-container space-y-9">
+      <nav aria-label="Breadcrumb" class="font-mono text-[10px] uppercase tracking-[.16em] text-muted-foreground">
+        <a href="/" class="hover:text-primary">Home</a><span class="mx-2">/</span><a href="/tools/" class="hover:text-primary">Tools</a><span class="mx-2">/</span><span class="text-foreground">{tool.name}</span>
+      </nav>
+      <header class="max-w-4xl space-y-4 border-b border-border pb-8">
+        <p class="editorial-meta text-primary">Strix Free Tools / {tool.category}</p>
+        <h1 class="editorial-serif type-display-lg">{tool.name}</h1>
+        <p class="body-large max-w-3xl text-muted-foreground">{tool.description}</p>
+        <div class="flex flex-wrap gap-2 font-mono text-[9px] uppercase tracking-[.14em] text-muted-foreground">
+          <span class="border border-border px-3 py-2">Free to use</span>
+          <span class="border border-border px-3 py-2">No account</span>
+          <span class="border border-border px-3 py-2">Browser processing</span>
+        </div>
+      </header>
+      <ToolWorkspace client:load tool={tool} />
+      <div class="grid gap-8 border-t border-border pt-8 lg:grid-cols-[1fr_20rem]">
+        <article class="prose max-w-none">
+          <h2>How to use {tool.name}</h2>
+          <p>{tool.description} Enter your data in the input area, choose the available options, and run the tool. Review the result before copying or downloading it.</p>
+          <h3>Privacy and processing</h3>
+          <p>This utility is designed to process input in your browser. It does not require a Strix account or send input to a Strix backend. Some utilities may load a public static JavaScript library from a CDN; where applicable, the input itself stays in your browser.</p>
+          <h3>Limitations</h3>
+          <p>Results depend on the input and the browser's supported APIs. This tool does not crawl or inspect a live website, verify remote resources, or replace specialist security, accessibility or production validation services.</p>
+        </article>
+        <aside class="space-y-5">
+          <div class="border border-border bg-card p-5">
+            <p class="editorial-meta text-primary">More in {tool.category}</p>
+            <ul class="mt-4 space-y-3">
+              {related.map((item) => <li><a href={"/tools/" + item.slug + "/"} class="text-sm hover:text-primary">{item.name} ↗</a></li>)}
+            </ul>
+            <a href="/tools/" class="mt-5 inline-flex border-t border-border pt-4 text-xs font-semibold text-primary">Browse all tools ↗</a>
+          </div>
+          <div class="border border-border bg-surface-warm p-5">
+            <p class="editorial-meta text-primary">Built by Strix</p>
+            <p class="mt-2 text-sm leading-relaxed text-muted-foreground">We design and engineer useful software systems for growing businesses and product teams.</p>
+            <a href="/contact/" class="mt-4 inline-flex text-sm font-semibold text-primary">Discuss a project ↗</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
