@@ -40,12 +40,16 @@ export default function WebsiteDemoStudio() {
   const recorderRef = useRef<MediaRecorder | null>(null);
   const chunksRef = useRef<BlobPart[]>([]);
   const timerRef = useRef<number | null>(null);
+  const animationRef = useRef<number | null>(null);
+  const sourceVideoRef = useRef<HTMLVideoElement | null>(null);
   const startedAtRef = useRef(0);
   const selected = RATIOS.find(item => item.id === ratio) ?? RATIOS[0];
   const isRecording = status === "recording";
 
   useEffect(() => () => {
     if (timerRef.current) window.clearInterval(timerRef.current);
+    if (animationRef.current) cancelAnimationFrame(animationRef.current);
+    if (sourceVideoRef.current) sourceVideoRef.current.srcObject = null;
     streamRef.current?.getTracks().forEach(track => track.stop());
     recorderRef.current?.state === "recording" && recorderRef.current.stop();
   }, []);
@@ -87,8 +91,36 @@ export default function WebsiteDemoStudio() {
         audio: includeAudio,
       });
       streamRef.current = stream;
+      const sourceVideo = document.createElement("video");
+      sourceVideo.muted = true;
+      sourceVideo.playsInline = true;
+      sourceVideo.srcObject = stream;
+      sourceVideoRef.current = sourceVideo;
+      await sourceVideo.play();
+
+      // Render the shared tab into the selected dimensions using a centered cover crop.
+      const canvas = document.createElement("canvas");
+      canvas.width = selected.width;
+      canvas.height = selected.height;
+      const context = canvas.getContext("2d");
+      if (!context) throw new Error("Canvas video rendering is not available in this browser.");
+      const drawFrame = () => {
+        if (sourceVideo.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA && sourceVideo.videoWidth && sourceVideo.videoHeight) {
+          const scale = Math.max(canvas.width / sourceVideo.videoWidth, canvas.height / sourceVideo.videoHeight);
+          const cropWidth = canvas.width / scale;
+          const cropHeight = canvas.height / scale;
+          const cropX = (sourceVideo.videoWidth - cropWidth) / 2;
+          const cropY = (sourceVideo.videoHeight - cropHeight) / 2;
+          context.drawImage(sourceVideo, cropX, cropY, cropWidth, cropHeight, 0, 0, canvas.width, canvas.height);
+        }
+        animationRef.current = requestAnimationFrame(drawFrame);
+      };
+      drawFrame();
+      const canvasStream = canvas.captureStream(30);
+      const audioTracks = includeAudio ? stream.getAudioTracks() : [];
+      const outputStream = new MediaStream([...canvasStream.getVideoTracks(), ...audioTracks]);
       const mimeType = getRecorderMimeType();
-      const recorder = new MediaRecorder(stream, mimeType ? { mimeType, videoBitsPerSecond: quality === "high" ? 8_000_000 : 4_000_000 } : undefined);
+      const recorder = new MediaRecorder(outputStream, mimeType ? { mimeType, videoBitsPerSecond: quality === "high" ? 8_000_000 : 4_000_000 } : undefined);
       chunksRef.current = [];
       recorder.ondataavailable = event => { if (event.data.size > 0) chunksRef.current.push(event.data); };
       recorder.onerror = () => { setStatus("error"); setMessage("Recording failed. Check browser permissions and available memory."); stopTracks(); };
@@ -103,6 +135,11 @@ export default function WebsiteDemoStudio() {
           setMessage("Recording ready. Preview it and download your WebM video.");
         }
         stopTracks();
+        if (animationRef.current) cancelAnimationFrame(animationRef.current);
+        animationRef.current = null;
+        if (sourceVideoRef.current) sourceVideoRef.current.srcObject = null;
+        sourceVideoRef.current = null;
+        canvasStream.getTracks().forEach(track => track.stop());
         if (timerRef.current) window.clearInterval(timerRef.current);
         timerRef.current = null;
       };
@@ -118,6 +155,10 @@ export default function WebsiteDemoStudio() {
       setMessage("Recording the shared browser tab. Navigate through the website to create your walkthrough.");
     } catch (error) {
       stopTracks();
+      if (animationRef.current) cancelAnimationFrame(animationRef.current);
+      animationRef.current = null;
+      if (sourceVideoRef.current) sourceVideoRef.current.srcObject = null;
+      sourceVideoRef.current = null;
       setStatus("ready");
       if (error instanceof DOMException && error.name === "NotAllowedError") setMessage("Screen sharing was cancelled or permission was denied. Select Share website tab and try again.");
       else setMessage(error instanceof Error ? error.message : "Could not start screen capture.");
@@ -213,7 +254,7 @@ export default function WebsiteDemoStudio() {
     <div className="grid gap-4 border border-border bg-surface-warm p-5 sm:grid-cols-3">
       <div><p className="font-mono text-[9px] uppercase tracking-[.18em] text-primary">Browser-native</p><p className="mt-2 text-sm font-semibold">No upload required</p><p className="mt-1 text-xs leading-relaxed text-muted-foreground">Capture uses getDisplayMedia and MediaRecorder in your browser.</p></div>
       <div><p className="font-mono text-[9px] uppercase tracking-[.18em] text-primary">User permission</p><p className="mt-2 text-sm font-semibold">You control capture</p><p className="mt-1 text-xs leading-relaxed text-muted-foreground">Only the tab or screen you explicitly share is recorded.</p></div>
-      <div><p className="font-mono text-[9px] uppercase tracking-[.18em] text-primary">Export format</p><p className="mt-2 text-sm font-semibold">WebM recording</p><p className="mt-1 text-xs leading-relaxed text-muted-foreground">Aspect-ratio presets guide the output framing; capture resolution and crop are controlled by the browser share source.</p></div>
+      <div><p className="font-mono text-[9px] uppercase tracking-[.18em] text-primary">Export format</p><p className="mt-2 text-sm font-semibold">WebM recording</p><p className="mt-1 text-xs leading-relaxed text-muted-foreground">Canvas rendering crops the shared tab to the selected aspect ratio and exports at its configured pixel dimensions.</p></div>
     </div>
   </div>;
 }
