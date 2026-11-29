@@ -231,7 +231,7 @@ export default function WebsiteDemoStudio() {
             <ListTree className="mt-0.5 size-5 shrink-0 text-primary"/>
             <div className="min-w-0 flex-1">
               <p className="text-sm font-semibold">Install the Showcase Agent</p>
-              <p className="mt-1 text-xs leading-relaxed text-muted-foreground">Copy the bookmarklet. In your desktop browser, create a bookmark, edit its URL/location to the copied JavaScript, and save it. Open the target website and run that bookmark. The agent checks its sitemap and same-origin links, then showcases safe buttons and menus inside the website tab. It is limited to 30 pages per run.</p>
+              <p className="mt-1 text-xs leading-relaxed text-muted-foreground">Copy the bookmarklet. In your desktop browser, create a bookmark, edit its URL/location to the copied JavaScript, and save it. Open the target website and run that bookmark. The agent checks its sitemap and same-origin links, then showcases safe buttons and menus inside the website tab. It inspects up to 100 pages per run.</p>
               <button type="button" onClick={copyShowcaseAgent} className="mt-3 inline-flex min-h-10 items-center gap-2 border border-primary px-4 text-xs font-semibold text-primary hover:bg-primary/5"><Copy className="size-3.5"/>{agentCopied ? "Bookmarklet copied" : "Copy showcase bookmarklet"}</button>
             </div>
           </div>
