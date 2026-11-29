@@ -240,7 +240,7 @@ export default function WebsiteDemoStudio() {
       </div>
       <div className="space-y-4 border border-border bg-surface-warm p-5">
         <p className="font-mono text-[10px] uppercase tracking-[.2em] text-primary">Capture workflow</p>
-        {["Enter a website URL", "Open it in a browser tab", "Share that tab with audio if needed", "Navigate and stop when finished"].map((item, index) => <div key={item} className="flex items-start gap-3"><span className="grid size-6 shrink-0 place-items-center border border-border font-mono text-[10px] text-primary">{String(index + 1).padStart(2, "0")}</span><p className="pt-1 text-xs leading-relaxed text-muted-foreground">{item}</p></div>)}
+        {["Enter a website URL", "Open it in a browser tab", "Share that tab to start recording", "Run the Showcase Agent bookmark"].map((item, index) => <div key={item} className="flex items-start gap-3"><span className="grid size-6 shrink-0 place-items-center border border-border font-mono text-[10px] text-primary">{String(index + 1).padStart(2, "0")}</span><p className="pt-1 text-xs leading-relaxed text-muted-foreground">{item}</p></div>)}
         <p className="border-t border-border pt-4 text-[11px] leading-relaxed text-muted-foreground">Tip: close unrelated tabs and hide personal notifications before sharing your screen.</p>
       </div>
     </section>
