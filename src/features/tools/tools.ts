@@ -31,7 +31,7 @@ export const tools: ToolDefinition[] = [
   { slug:"contrast-checker", name:"Color Contrast Checker", category:"Accessibility", description:"Calculate WCAG contrast ratios for text and interface colors.", keywords:["wcag","contrast","accessibility","color"], operation:"contrast" },
   { slug:"password-generator", name:"Password & Passphrase Generator", category:"Security", description:"Generate random passwords and passphrases locally using Web Crypto.", keywords:["password","passphrase","generator","security"], operation:"password" },
   { slug:"saas-calculator", name:"SaaS MRR / ARR Calculator", category:"Business", description:"Model recurring revenue, customer additions, churn and SaaS growth scenarios.", keywords:["saas","mrr","arr","revenue","calculator"], operation:"saas" },
-  { slug:"website-demo-generator", name:"Website Demo Video Generator", category:"Video & Media", description:"Turn a website walkthrough into a downloadable browser-recorded demo in landscape, portrait, square and other aspect ratios.", keywords:["website","demo","video","screen recorder","walkthrough","reels","shorts"], operation:"website-demo" },
+  { slug:"website-demo-generator", name:"Website Demo Video Generator", category:"Video & Media", description:"Preview a website in an iframe, check DOM access and record a browser-tab walkthrough in multiple aspect ratios.", keywords:["website","demo","video","screen recorder","walkthrough","reels","shorts"], operation:"website-demo" },
 ];
 
 export const toolCategories = ["All", "Developer", "SEO & Website", "Design & Image", "Converters", "Accessibility", "Security", "Business", "Video & Media"] as const;
