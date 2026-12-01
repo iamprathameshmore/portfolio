@@ -73,7 +73,7 @@ const products = defineCollection({
     summary: z.string(),
     category: z.string(),
     status: z.string(),
-    ownership: z.enum(["studio-product", "client-product", "joint-product", "experimental"]).default("studio-product"),
+    ownership: z.enum(["studio-product", "client-product", "joint-product", "experimental", "not-specified"]).default("not-specified"),
     audience: z.string().optional(),
     problem: z.string().optional(),
     url: z.url().optional(),
