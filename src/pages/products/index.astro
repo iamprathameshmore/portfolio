@@ -1,16 +1,103 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
-const products = (await getCollection("products")).sort((a,b) => Number(b.data.featured) - Number(a.data.featured));
+
+const products = (await getCollection("products")).sort((a, b) => Number(b.data.featured) - Number(a.data.featured));
+const categories = [...new Set(products.map((item) => item.data.category))].sort();
+const platforms = [...new Set(products.flatMap((item) => item.data.platforms.map((platform) => platform.name)))].sort();
 ---
-<BaseLayout title="Products | Strix Engineering Studio" description="Explore Strix products and prototypes across operations, education, e-commerce, and AI." canonical="/products/">
-<section class="section-space"><div class="strix-container space-y-12">
-  <header class="max-w-4xl space-y-5 border-b border-border pb-8"><p class="editorial-meta text-primary">Studio products</p><h1 class="editorial-serif type-display-lg">Products shaped around real operational needs.</h1><p class="body-large max-w-3xl text-muted-foreground">A portfolio of products and prototypes developed by Strix, with each initiative clearly marked by its current stage.</p></header>
-  <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-    {products.map(product => <article class="flex flex-col border border-border bg-card">
-      {product.data.cover && <a href={`/products/${product.id}/`} class="block aspect-[16/10] overflow-hidden bg-surface-warm"><img src={product.data.cover} alt={product.data.title} loading="lazy" class="h-full w-full object-cover"/></a>}
-      <div class="flex flex-1 flex-col p-5 sm:p-6"><div class="flex items-center justify-between gap-3"><span class="editorial-meta text-primary">{product.data.category}</span><span class="font-mono text-[10px] text-muted-foreground">{product.data.status}</span></div><h2 class="editorial-serif mt-4 text-2xl"><a href={`/products/${product.id}/`}>{product.data.title}</a></h2><p class="mt-3 flex-1 text-sm text-muted-foreground">{product.data.summary}</p><a class="mt-5 border-t border-border pt-4 text-sm font-medium hover:text-primary" href={`/products/${product.id}/`}>Explore product ↗</a></div>
-    </article>)}
+<BaseLayout title="Products | Strix Engineering Studio" description="Explore product ecosystems engineered by Strix across web, mobile, desktop, and connected services." canonical="/products/">
+<section class="section-space">
+  <div class="strix-container space-y-12">
+    <header class="max-w-4xl space-y-5 border-b border-border pb-10">
+      <p class="editorial-meta text-primary">Products / Product ecosystems</p>
+      <h1 class="editorial-serif type-display-lg">Products are more than a single interface.</h1>
+      <p class="body-large max-w-3xl text-muted-foreground">Explore the products and prototypes behind the work: the user-facing experience, operational tools, connected applications, and the engineering decisions that bring them together.</p>
+      <div class="flex flex-wrap gap-2 pt-2">
+        <span class="rounded-full border border-border px-3 py-1.5 text-xs text-muted-foreground">Websites</span>
+        <span class="rounded-full border border-border px-3 py-1.5 text-xs text-muted-foreground">Admin consoles</span>
+        <span class="rounded-full border border-border px-3 py-1.5 text-xs text-muted-foreground">Mobile apps</span>
+        <span class="rounded-full border border-border px-3 py-1.5 text-xs text-muted-foreground">Desktop apps</span>
+        <span class="rounded-full border border-border px-3 py-1.5 text-xs text-muted-foreground">Backend systems</span>
+      </div>
+    </header>
+
+    <div class="space-y-4" aria-label="Filter products">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="mr-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Category</span>
+        <button type="button" data-category-filter="all" aria-pressed="true" class="portfolio-filter is-active">All</button>
+        {categories.map((category) => <button type="button" data-category-filter={category.toLowerCase()} aria-pressed="false" class="portfolio-filter">{category}</button>)}
+      </div>
+      {platforms.length > 0 && <div class="flex flex-wrap items-center gap-2">
+        <span class="mr-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Platform</span>
+        <button type="button" data-platform-filter="all" aria-pressed="true" class="portfolio-filter is-active">All platforms</button>
+        {platforms.map((platform) => <button type="button" data-platform-filter={platform.toLowerCase()} aria-pressed="false" class="portfolio-filter">{platform}</button>)}
+      </div>}
+    </div>
+
+    <div id="product-grid" class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {products.map((product) => <article
+        data-product-card
+        data-category={product.data.category.toLowerCase()}
+        data-platforms={product.data.platforms.map((platform) => platform.name.toLowerCase()).join("|")}
+        class="group flex flex-col border border-border bg-card transition-colors hover:border-primary/50"
+      >
+        <a href={`/products/${product.id}/`} class="block aspect-[16/10] overflow-hidden bg-surface-warm">
+          {product.data.cover ? <img src={product.data.cover} alt={product.data.title} loading="lazy" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.025]"/> : <div class="flex h-full items-center justify-center editorial-serif text-3xl text-muted-foreground">{product.data.title}</div>}
+        </a>
+        <div class="flex flex-1 flex-col p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="editorial-meta text-primary">{product.data.category}</span>
+            <span class="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">{product.data.status}</span>
+          </div>
+          <h2 class="editorial-serif mt-4 text-2xl leading-tight"><a href={`/products/${product.id}/`}>{product.data.title}</a></h2>
+          <p class="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{product.data.summary}</p>
+          <div class="mt-5 flex flex-wrap gap-2">
+            {product.data.platforms.map((platform) => <span class="rounded-full border border-border px-2.5 py-1 text-[11px] text-muted-foreground">{platform.name}</span>)}
+          </div>
+          <a class="mt-5 border-t border-border pt-4 text-sm font-medium hover:text-primary" href={`/products/${product.id}/`}>Explore product ↗</a>
+        </div>
+      </article>)}
+    </div>
+    <p id="products-empty" class="hidden border border-dashed border-border p-8 text-center text-sm text-muted-foreground">No products match these filters. Try another category or platform.</p>
+    <div class="border-t border-border pt-8 text-sm text-muted-foreground">A platform label describes a product surface, not necessarily a separately released application. Each page identifies what is live, in development, or still a prototype.</div>
   </div>
-</div></section>
+</section>
+<script>
+  const categoryButtons = [...document.querySelectorAll<HTMLButtonElement>("[data-category-filter]")];
+  const platformButtons = [...document.querySelectorAll<HTMLButtonElement>("[data-platform-filter]")];
+  const cards = [...document.querySelectorAll<HTMLElement>("[data-product-card]")];
+  const empty = document.querySelector<HTMLElement>("#products-empty");
+  let category = "all";
+  let platform = "all";
+  const applyFilters = () => {
+    let visible = 0;
+    cards.forEach((card) => {
+      const matchesCategory = category === "all" || card.dataset.category === category;
+      const cardPlatforms = (card.dataset.platforms || "").split("|");
+      const matchesPlatform = platform === "all" || cardPlatforms.includes(platform);
+      const show = matchesCategory && matchesPlatform;
+      card.hidden = !show;
+      if (show) visible += 1;
+    });
+    if (empty) empty.classList.toggle("hidden", visible !== 0);
+  };
+  const setActive = (buttons: HTMLButtonElement[], value: string, key: "category" | "platform") => {
+    buttons.forEach((button) => {
+      const active = button.dataset[key === "category" ? "categoryFilter" : "platformFilter"] === value;
+      button.setAttribute("aria-pressed", String(active));
+      button.classList.toggle("is-active", active);
+    });
+  };
+  categoryButtons.forEach((button) => button.addEventListener("click", () => {
+    category = button.dataset.categoryFilter || "all";
+    setActive(categoryButtons, category, "category");
+    applyFilters();
+  }));
+  platformButtons.forEach((button) => button.addEventListener("click", () => {
+    platform = button.dataset.platformFilter || "all";
+    setActive(platformButtons, platform, "platform");
+    applyFilters();
+  }));
+</script>
 </BaseLayout>
