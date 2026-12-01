@@ -3,16 +3,74 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection, render } from "astro:content";
 export async function getStaticPaths() {
   const products = await getCollection("products");
-  return products.map(product => ({ params: { slug: product.id }, props: { product } }));
+  return products.map((product) => ({ params: { slug: product.id }, props: { product } }));
 }
 const { product } = Astro.props;
 const { Content } = await render(product);
+const statusTone = product.data.status.toLowerCase().includes("live") ? "text-green-700" : "text-primary";
 ---
 <BaseLayout title={`${product.data.title} | Strix Engineering Studio`} description={product.data.summary} canonical={`/products/${product.id}/`} image={product.data.cover || product.data.logo || "/strix.svg"}>
-<section class="section-space"><div class="strix-container space-y-10">
-  <header class="max-w-4xl space-y-5 border-b border-border pb-8"><p class="editorial-meta text-primary">{product.data.category} · {product.data.status}</p><h1 class="editorial-serif type-display-lg">{product.data.title}</h1><p class="body-large max-w-3xl text-muted-foreground">{product.data.summary}</p>{product.data.url && <a class="inline-flex text-sm text-primary" href={product.data.url} target="_blank" rel="noopener noreferrer">Visit product ↗</a>}</header>
-  {product.data.cover && <img src={product.data.cover} alt={product.data.title} class="max-h-[34rem] w-full border border-border bg-surface-warm object-cover"/>}
-  <article class="prose"><Content /></article>
-  <div class="border-t border-border pt-6"><a href="/products/" class="text-sm text-primary">← Back to products</a></div>
-</div></section>
+<section class="section-space">
+  <div class="strix-container space-y-12">
+    <nav class="text-xs text-muted-foreground"><a href="/products/" class="hover:text-primary">Products</a><span class="px-2">/</span>{product.data.title}</nav>
+    <header class="grid gap-8 border-b border-border pb-10 lg:grid-cols-[1.1fr_.9fr] lg:items-end">
+      <div class="space-y-5">
+        <div class="flex flex-wrap items-center gap-3"><p class="editorial-meta text-primary">{product.data.category}</p><span class={`font-mono text-[10px] uppercase tracking-wider ${statusTone}`}>{product.data.status}</span></div>
+        <h1 class="editorial-serif type-display-lg">{product.data.title}</h1>
+        <p class="body-large max-w-3xl text-muted-foreground">{product.data.summary}</p>
+        {product.data.audience && <p class="max-w-2xl text-sm text-muted-foreground"><strong class="text-foreground">For:</strong> {product.data.audience}</p>}
+        {product.data.problem && <p class="max-w-2xl text-sm leading-relaxed text-muted-foreground"><strong class="text-foreground">Problem:</strong> {product.data.problem}</p>}
+        <div class="flex flex-wrap gap-3 pt-2">
+          {product.data.links.map((link) => <a class="inline-flex min-h-11 items-center border border-primary bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90" href={link.url} target="_blank" rel="noopener noreferrer">{link.label} ↗</a>)}
+          {product.data.url && product.data.links.length === 0 && <a class="inline-flex min-h-11 items-center border border-primary bg-primary px-4 py-2 text-sm font-medium text-primary-foreground" href={product.data.url} target="_blank" rel="noopener noreferrer">Visit product ↗</a>}
+        </div>
+      </div>
+      {product.data.cover && <div class="overflow-hidden border border-border bg-surface-warm"><img src={product.data.cover} alt={product.data.title} class="max-h-[27rem] w-full object-cover"/></div>}
+    </header>
+
+    {product.data.platforms.length > 0 && <section class="space-y-5">
+      <div class="max-w-2xl space-y-2"><p class="editorial-meta text-primary">01 / Product ecosystem</p><h2 class="editorial-serif text-3xl sm:text-4xl">The product, across its surfaces.</h2><p class="text-sm leading-relaxed text-muted-foreground">Each surface has a distinct job in the wider product. Status labels distinguish live experiences from development work and prototypes.</p></div>
+      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {product.data.platforms.map((surface) => <article class="border border-border bg-card p-5">
+          <p class="editorial-meta text-primary">{surface.status.replace("-", " ")}</p>
+          <h3 class="editorial-serif mt-3 text-xl">{surface.name}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted-foreground">{surface.purpose}</p>
+        </article>)}
+      </div>
+    </section>}
+
+    {product.data.media.length > 0 && <section class="space-y-5">
+      <div class="space-y-2"><p class="editorial-meta text-primary">02 / Product experience</p><h2 class="editorial-serif text-3xl sm:text-4xl">Inside the product.</h2></div>
+      <div class="grid gap-4 md:grid-cols-2">
+        {product.data.media.map((asset) => <figure class="overflow-hidden border border-border bg-card">
+          {asset.type === "video" ? <video controls preload="metadata" poster={asset.poster} class="aspect-video w-full bg-black"><source src={asset.src}/></video> : <img src={asset.src} alt={asset.alt} loading="lazy" class="aspect-video w-full bg-surface-warm object-cover"/>}
+          {(asset.caption || asset.platform) && <figcaption class="flex flex-wrap justify-between gap-2 p-3 text-xs text-muted-foreground"><span>{asset.caption || asset.alt}</span>{asset.platform && <span class="uppercase tracking-wider">{asset.platform}</span>}</figcaption>}
+        </figure>)}
+      </div>
+    </section>}
+
+    {product.data.technologies.length > 0 && <section class="space-y-5">
+      <div class="max-w-2xl space-y-2"><p class="editorial-meta text-primary">03 / Engineering decisions</p><h2 class="editorial-serif text-3xl sm:text-4xl">Why this technology fits.</h2><p class="text-sm leading-relaxed text-muted-foreground">Technology is shown in context: what it does in this product and why it fits the requirements. It is not a universal recommendation.</p></div>
+      <div class="grid gap-3 md:grid-cols-2">
+        {product.data.technologies.map((technology) => <article class="border border-border p-5">
+          <div class="flex flex-wrap items-baseline justify-between gap-2"><h3 class="editorial-serif text-xl">{technology.name}</h3><span class="text-xs text-primary">{technology.role}</span></div>
+          {technology.reason && <p class="mt-3 text-sm leading-relaxed text-muted-foreground">{technology.reason}</p>}
+          {technology.tradeoff && <p class="mt-3 border-t border-border pt-3 text-xs text-muted-foreground"><strong class="text-foreground">Trade-off:</strong> {technology.tradeoff}</p>}
+        </article>)}
+      </div>
+    </section>}
+
+    <article class="prose max-w-none"><Content /></article>
+
+    <section class="border-t border-border pt-8">
+      <p class="editorial-meta text-primary">04 / Access</p>
+      <h2 class="editorial-serif mt-3 text-3xl">Explore the product.</h2>
+      <div class="mt-5 flex flex-wrap gap-3">
+        {product.data.links.map((link) => <a class="inline-flex min-h-11 items-center border border-border px-4 py-2 text-sm hover:border-primary hover:text-primary" href={link.url} target="_blank" rel="noopener noreferrer">{link.label} ↗</a>)}
+        {product.data.url && product.data.links.length === 0 && <a class="inline-flex min-h-11 items-center border border-border px-4 py-2 text-sm hover:border-primary" href={product.data.url} target="_blank" rel="noopener noreferrer">Visit product ↗</a>}
+      </div>
+    </section>
+    <div class="border-t border-border pt-6"><a href="/products/" class="text-sm text-primary">← Back to products</a></div>
+  </div>
+</section>
 </BaseLayout>
