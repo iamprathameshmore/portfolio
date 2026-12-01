@@ -7,12 +7,39 @@ visibility: "public"
 client: "Hugged"
 cover: "/assets/projects/hugged/made%20for%20every%20caregiver.webp"
 description: "Delivered engineering across the Hugged parenting platform, including a Flutter mobile application, a Next.js web console and website, Firebase backend services, payment integration, and push notifications."
+industries: ["Parenting", "Community", "Consumer technology"]
+platforms: ["Mobile application", "Public website", "Admin console", "Backend services"]
+technologies: ["Flutter", "Dart", "Next.js", "TypeScript", "Firebase", "Cloud Firestore", "Cloud Functions", "Firebase Cloud Messaging", "Razorpay"]
+media:
+  - type: "image"
+    src: "/assets/projects/hugged/made%20for%20every%20caregiver.webp"
+    alt: "Hugged mobile application product screen"
+    platform: "mobile"
+  - type: "image"
+    src: "/assets/projects/hugged/join%20your%20village%20in%20a%20few%20taps.webp"
+    alt: "Hugged community onboarding screen"
+    platform: "mobile"
+  - type: "image"
+    src: "/assets/projects/hugged/one%20app%20and%20one%20supportive%20village.webp"
+    alt: "Hugged application experience"
+    platform: "mobile"
+links:
+  - label: "Visit Hugged"
+    url: "https://hugged.in/"
+    kind: "website"
+  - label: "Android app"
+    url: "https://play.google.com/store/apps/details?id=com.hugged.in"
+    kind: "android"
 ---
 ## Product context
 
 Hugged is a community-based parenting platform that required a connected experience across its mobile application, web interfaces, backend services, payments, and community notifications.
 
-## Engineering delivered
+## The engineering challenge
+
+The product spans several user-facing and operational surfaces. These experiences need to work together while sharing application data, payment workflows, and communication services.
+
+## What Strix delivered
 
 - Flutter mobile application development and release engineering
 - Next.js public website and administrative console
@@ -20,9 +47,26 @@ Hugged is a community-based parenting platform that required a connected experie
 - Razorpay payment integration and server-side payment workflows
 - Firebase Cloud Messaging token management and push notifications
 
+## Product ecosystem
+
+- **Mobile application:** The primary parenting and community experience, built with Flutter.
+- **Public website:** Product and brand presence at [hugged.in](https://hugged.in/).
+- **Admin console:** Operational web interface built with Next.js. Access is restricted; a public demo is not linked.
+- **Backend services:** Firebase Cloud Functions and Cloud Firestore support application workflows.
+- **Payments and notifications:** Razorpay payment workflows and Firebase Cloud Messaging.
+
+## Engineering decisions
+
+- **Flutter** provides a shared mobile codebase for Android and iOS.
+- **Next.js** supports the public website and administrative web experience.
+- **Firebase** provides application data, serverless functions, and messaging capabilities within the Firebase-first backend.
+- **Razorpay** supports checkout and payment verification workflows.
+
 ## Outcome
 
 The Android application is live on Google Play and the public website is available at [hugged.in](https://hugged.in). The engagement also includes the web console, Firebase-backed services, Razorpay integration, and notification workflows. iOS distribution is being processed.
+
+No quantified business metrics or client testimonial are included because verified figures and approved quotations were not supplied.
 
 ## Technology
 
