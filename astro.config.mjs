@@ -15,8 +15,6 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
   redirects: {
-    "/work": "/case-studies/",
-    "/work/[slug]": "/case-studies/[slug]",
     "/studio": "/about/",
     "/project-inquiry": "/contact/",
     "/blog": "/insights/",
