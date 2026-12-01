@@ -525,3 +525,41 @@ html.dark [data-theme-icon="moon"] { display:none; }
   outline:2px solid var(--portfolio-accent);
   outline-offset:3px;
 }
+
+
+/* Shared project and product discovery controls. */
+.portfolio-filter {
+  display:inline-flex;
+  min-height:2.25rem;
+  align-items:center;
+  justify-content:center;
+  border:1px solid var(--border);
+  border-radius:9999px;
+  padding:.45rem .85rem;
+  color:var(--muted-foreground);
+  background:transparent;
+  font-size:.75rem;
+  line-height:1.2;
+  transition:color .18s ease,background-color .18s ease,border-color .18s ease;
+}
+.portfolio-filter:hover,
+.portfolio-filter:focus-visible {
+  border-color:var(--portfolio-accent);
+  color:var(--foreground);
+  outline:none;
+}
+.portfolio-filter.is-active,
+.portfolio-filter[aria-pressed="true"] {
+  border-color:var(--portfolio-accent);
+  background:var(--portfolio-accent);
+  color:#20150d;
+}
+html.dark .portfolio-filter.is-active,
+html.dark .portfolio-filter[aria-pressed="true"] {
+  color:#21170f;
+}
+[data-product-card][hidden],
+[data-case-card][hidden],
+[data-work-card][hidden] {
+  display:none !important;
+}
