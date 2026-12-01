@@ -109,7 +109,7 @@ export default function HomeSections() {
       <div><p className="portfolio-kicker">More digital experiences</p><h3>Built for different teams,<br/>markets and ideas.</h3></div>
       <div className="portfolio-more-work-list">{extraWork.map((p,i)=><a key={p.name} href={p.url} target="_blank" rel="noopener noreferrer"><span>0{i+6}</span><div><small>{p.type}</small><strong>{p.name}</strong></div><span className="portfolio-more-arrow"><ArrowUpRight size={18}/></span></a>)}</div>
     </div>
-    <div className="portfolio-section-end"><a href="/case-studies/" className="portfolio-button-outline">View all case studies <ArrowUpRight size={16}/></a></div>
+    <div className="portfolio-section-end"><a href="/work/" className="portfolio-button-outline">View all work <ArrowUpRight size={16}/></a></div>
   </section>
 
   <section className="portfolio-process-section" id="process">
