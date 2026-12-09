@@ -1,2 +1,18 @@
 import type { APIRoute } from "astro";
-export const GET: APIRoute = () => new Response("User-agent: *\nAllow: /\nSitemap: https://strix.website/sitemap-index.xml\n", { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+
+const robotsTxt = [
+  "User-agent: *",
+  "Allow: /",
+  "",
+  "Sitemap: https://strix.website/sitemap-index.xml",
+  "",
+].join("\n");
+
+export const GET: APIRoute = () =>
+  new Response(robotsTxt, {
+    status: 200,
+    headers: {
+      "Content-Type": "text/plain; charset=utf-8",
+      "Cache-Control": "public, max-age=3600",
+    },
+  });
