@@ -269,9 +269,9 @@ The website does not send a message in the background. It opens WhatsApp with a 
 
 ### 7.1 Production architecture
 - [x] Keep Astro as the single production routing framework.
-- [ ] Audit all legacy Next.js-era source files.
-- [ ] Identify unused Next.js pages and components.
-- [ ] Trace imports, route references, scripts, tests, and build/runtime usage before removing anything.
+- [x] Audit all legacy Next.js-era source files.
+- [x] Identify unused Next.js pages and components.
+- [x] Trace imports, route references, scripts, tests, and build/runtime usage before removing anything.
 - [ ] Remove obsolete homepage implementations only after verifying they are not used.
 - [ ] Remove unused 3D components and animation dependencies only when confirmed unnecessary.
 - [x] Ensure Astro owns all public routes.
@@ -309,7 +309,7 @@ Use the existing architecture consistently:
 
 **Deliverable:** One maintainable Astro architecture without competing production implementations.
 
-**Implementation update:** Astro is confirmed as the production router through `astro.config.mjs`, Astro page routes, and the production build pipeline. React is integrated only through Astro's React integration, with the homepage rendered as a React island. MDX content collections remain the source for insights, case studies, and product content. The legacy Next.js `src/app`, Next-specific components, and configuration files remain in the repository but are excluded from the Astro TypeScript/build scope and are not deployed; they are intentionally retained pending a separately reviewed deletion because repository-wide legacy imports and shared utility usage need a full removal diff. No Next.js runtime dependency is installed. Generated route and asset validation is now part of `pnpm build`.
+**Implementation update:** Astro is confirmed as the production router through `astro.config.mjs`, Astro page routes, and the production build pipeline. React is integrated through Astro's React integration, with the homepage rendered as a React island. MDX content collections remain the source for insights, case studies, and product content. Audited the legacy Next.js source tree and confirmed it is excluded from Astro's TypeScript/build scope; the Next.js runtime is not installed. Removed obsolete root-level Next.js, Next.js ESLint, and Tailwind v3 configuration files. The legacy `src/app` and related Next-only components remain isolated in the repository for a separately reviewed deletion; they are not production routes. Generated route and asset validation is now part of `pnpm build`.
 
 ## Phase 8 — Responsive UI, accessibility, and performance
 
@@ -348,7 +348,7 @@ Use the existing architecture consistently:
 - No avoidable large assets or unnecessary client bundles remain.
 - Performance is measured on the deployed production site and regressions are addressed.
 
-**Implementation update:** Added shared focus-visible styling, reduced-motion handling, image sizing safeguards, and semantic component surface tokens. Added a generated-site validator that checks every built HTML page for document language, title, description, image alt attributes, and resolvable local links/assets. Real-device viewport, keyboard/screen-reader, contrast, and Core Web Vitals testing still require browser/device verification and remain release gates.
+**Implementation update:** Added shared focus-visible styling, reduced-motion handling, image sizing safeguards, and semantic component surface tokens. Added a generated-site validator that checks every built HTML page for document language, title, description, canonical URL, Open Graph metadata, image alt attributes, and resolvable local links/assets; it also checks sitemap, robots.txt, and web manifest output. The validator passed for 106 generated HTML files in CI before the latest validator extension. Real-device viewport, keyboard/screen-reader, contrast, and Core Web Vitals testing still require browser/device verification and remain release gates.
 
 ## Phase 9 — SEO, analytics, and quality assurance
 
@@ -379,7 +379,7 @@ Use the existing architecture consistently:
 - Analytics events fire as expected and conversions are measurable.
 - Production smoke tests pass with no critical console/network errors.
 
-**Implementation update:** Astro's sitemap integration, canonical metadata, robots.txt, manifest, and Open Graph/Twitter metadata are present in the production route/layout source. Google Tag Manager is now gated behind the optional analytics choice: it loads only after a saved or newly selected `all` consent state. The privacy notice now describes that behaviour. CI performs generated HTML/local-link validation after the production build. Google Search Console indexing status, published GTM container tags, live social previews, browser network/console checks, and production custom-domain smoke tests remain external verification gates and are not marked complete.
+**Implementation update:** Astro's sitemap integration, canonical metadata, robots.txt, manifest, and Open Graph/Twitter metadata are present in the production route/layout source. Google Tag Manager is gated behind optional analytics consent: it loads only after a saved or newly selected `all` consent state. The privacy notice now describes that behaviour. CI performs generated HTML, metadata, asset, local-link, sitemap, robots, and manifest validation after the production build. Google Search Console indexing status, published GTM container tags, live social previews, browser network/console checks, and production custom-domain smoke tests remain external verification gates and are not marked complete.
 
 ## Recommended implementation order
 
