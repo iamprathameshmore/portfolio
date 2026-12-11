@@ -28,6 +28,12 @@ const imageUrl = image.startsWith("http") ? image : new URL(image.replace(/^\/+/
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="generator" content={Astro.generator} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
     <meta name="google-site-verification" content="XYbyKLBHW3PZdw1mV5blRRFOitmljTxwnaxh9OQVSYQ" />
     <!-- Google Tag Manager -->
     <script is:inline>
@@ -68,7 +74,7 @@ const imageUrl = image.startsWith("http") ? image : new URL(image.replace(/^\/+/
           document.documentElement.classList.toggle("dark", theme === "dark");
           document.documentElement.style.colorScheme = theme;
           const themeColor = document.querySelector('meta[name="theme-color"]');
-          themeColor?.setAttribute("content", theme === "dark" ? "#151412" : "#FBFAF8");
+          themeColor?.setAttribute("content", theme === "dark" ? "#151412" : "#FAF8F3");
         } catch {
           // Keep the CSS light theme when browser storage is unavailable.
         }
