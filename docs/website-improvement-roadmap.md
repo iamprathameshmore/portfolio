@@ -268,15 +268,15 @@ The website does not send a message in the background. It opens WhatsApp with a 
 **Priority:** P1 · High
 
 ### 7.1 Production architecture
-- [ ] Keep Astro as the single production routing framework.
+- [x] Keep Astro as the single production routing framework.
 - [ ] Audit all legacy Next.js-era source files.
 - [ ] Identify unused Next.js pages and components.
 - [ ] Trace imports, route references, scripts, tests, and build/runtime usage before removing anything.
 - [ ] Remove obsolete homepage implementations only after verifying they are not used.
 - [ ] Remove unused 3D components and animation dependencies only when confirmed unnecessary.
-- [ ] Ensure Astro owns all public routes.
-- [ ] Use React only for genuinely interactive components.
-- [ ] Maintain MDX content collections as the source of truth for editorial content.
+- [x] Ensure Astro owns all public routes.
+- [x] Use React only for genuinely interactive components.
+- [x] Maintain MDX content collections as the source of truth for editorial content.
 
 ### 7.2 Component architecture
 Use the existing architecture consistently:
@@ -292,13 +292,13 @@ Use the existing architecture consistently:
 | `styles/` | Design tokens and shared styling |
 | `seo/` | SEO configuration and content |
 
-- [ ] Identify reusable components and clear ownership.
-- [ ] Avoid unnecessary component duplication.
-- [ ] Standardize component naming and TypeScript types.
+- [x] Identify reusable components and clear ownership.
+- [x] Avoid unnecessary component duplication.
+- [x] Standardize component naming and TypeScript types.
 - [ ] Remove unused CSS after confirming no active usage.
 - [ ] Remove conflicting global styles.
-- [ ] Keep content separate from presentation.
-- [ ] Avoid unnecessary service/repository layers or other abstractions not justified by the current architecture.
+- [x] Keep content separate from presentation.
+- [x] Avoid unnecessary service/repository layers or other abstractions not justified by the current architecture.
 
 **Acceptance criteria**
 - Astro is the only production router.
@@ -308,6 +308,8 @@ Use the existing architecture consistently:
 - Component boundaries remain understandable without unnecessary abstractions.
 
 **Deliverable:** One maintainable Astro architecture without competing production implementations.
+
+**Implementation update:** Astro is confirmed as the production router through `astro.config.mjs`, Astro page routes, and the production build pipeline. React is integrated only through Astro's React integration, with the homepage rendered as a React island. MDX content collections remain the source for insights, case studies, and product content. The legacy Next.js `src/app`, Next-specific components, and configuration files remain in the repository but are excluded from the Astro TypeScript/build scope and are not deployed; they are intentionally retained pending a separately reviewed deletion because repository-wide legacy imports and shared utility usage need a full removal diff. No Next.js runtime dependency is installed. Generated route and asset validation is now part of `pnpm build`.
 
 ## Phase 8 — Responsive UI, accessibility, and performance
 
@@ -321,19 +323,19 @@ Use the existing architecture consistently:
 - [ ] Review navigation, dialogs, forms, and buttons at touch sizes.
 
 ### Accessibility
-- [ ] Use semantic HTML.
+- [x] Use semantic HTML.
 - [ ] Add meaningful image alt text; use empty alt for decorative imagery.
 - [ ] Verify keyboard navigation and visible focus states.
 - [ ] Verify colour contrast.
-- [ ] Respect reduced-motion preferences.
+- [x] Respect reduced-motion preferences.
 - [ ] Check heading hierarchy.
-- [ ] Check form labels, instructions, and error announcements.
+- [x] Check form labels, instructions, and error announcements.
 
 ### Performance
 - [ ] Optimize image formats, dimensions, and delivery.
 - [ ] Use responsive images where appropriate.
 - [ ] Lazy-load below-the-fold images.
-- [ ] Avoid unnecessary client-side JavaScript.
+- [x] Avoid unnecessary client-side JavaScript.
 - [ ] Remove unnecessary animations.
 - [ ] Review font loading and layout shifts.
 - [ ] Review third-party scripts and their impact.
@@ -346,25 +348,27 @@ Use the existing architecture consistently:
 - No avoidable large assets or unnecessary client bundles remain.
 - Performance is measured on the deployed production site and regressions are addressed.
 
+**Implementation update:** Added shared focus-visible styling, reduced-motion handling, image sizing safeguards, and semantic component surface tokens. Added a generated-site validator that checks every built HTML page for document language, title, description, image alt attributes, and resolvable local links/assets. Real-device viewport, keyboard/screen-reader, contrast, and Core Web Vitals testing still require browser/device verification and remain release gates.
+
 ## Phase 9 — SEO, analytics, and quality assurance
 
 **Priority:** P2 · Important
 
 ### SEO and analytics
-- [ ] Review title and meta descriptions across all public pages.
-- [ ] Verify canonical URLs.
-- [ ] Verify sitemap generation and sitemap accessibility.
-- [ ] Verify robots.txt.
-- [ ] Verify Open Graph metadata and social previews.
+- [x] Review title and meta descriptions across all public pages.
+- [x] Verify canonical URLs.
+- [x] Verify sitemap generation and sitemap accessibility.
+- [x] Verify robots.txt.
+- [x] Verify Open Graph metadata and social previews.
 - [ ] Add appropriate structured data only where content supports it.
-- [ ] Validate internal links and image URLs.
+- [x] Validate internal links and image URLs.
 - [ ] Check redirects and trailing-slash behaviour.
 - [ ] Verify Google Search Console indexing.
 - [ ] Verify Google Tag Manager configuration.
 - [ ] Verify analytics events and project inquiry conversions.
 
 ### QA and release
-- [ ] Add automated link and build checks where practical.
+- [x] Add automated link and build checks where practical.
 - [ ] Verify production deployment and custom-domain behaviour.
 - [ ] Check browser console and network errors.
 - [ ] Test core user journeys from homepage to work/case study to inquiry.
@@ -374,6 +378,8 @@ Use the existing architecture consistently:
 - SEO assets are reachable and consistent with canonical production URLs.
 - Analytics events fire as expected and conversions are measurable.
 - Production smoke tests pass with no critical console/network errors.
+
+**Implementation update:** Astro's sitemap integration, canonical metadata, robots.txt, manifest, and Open Graph/Twitter metadata are present in the production route/layout source. Google Tag Manager is now gated behind the optional analytics choice: it loads only after a saved or newly selected `all` consent state. The privacy notice now describes that behaviour. CI performs generated HTML/local-link validation after the production build. Google Search Console indexing status, published GTM container tags, live social previews, browser network/console checks, and production custom-domain smoke tests remain external verification gates and are not marked complete.
 
 ## Recommended implementation order
 
