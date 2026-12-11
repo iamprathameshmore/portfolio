@@ -238,26 +238,30 @@ Suggested supporting copy: “A product engineering studio helping startups and 
 **Priority:** P1 · High  
 **Dependency:** Contact page scope confirmed
 
-### Tasks
-- [ ] Define the project inquiry flow.
-- [ ] Add fields for name, business email, project type, project description, budget range, expected timeline, and optional company/website.
-- [ ] Implement server-side validation.
-- [ ] Integrate a reliable submission endpoint/provider.
-- [ ] Add spam protection and abuse controls.
-- [ ] Implement clear success and error states.
-- [ ] Configure inquiry notifications and confirm delivery.
-- [ ] Track successful submissions through analytics.
-- [ ] Keep direct email and WhatsApp contact options available.
+### Agreed inquiry flow
+- [x] Keep the inquiry short and limited to two steps.
+- [x] Step 1: let visitors select one or more services — App, Website, and/or AI.
+- [x] Step 2: ask for the estimated project budget in INR.
+- [x] Validate that at least one service and one budget range are selected.
+- [x] Generate a prefilled WhatsApp message with the selected services and budget.
+- [x] Open the WhatsApp conversation for **+91 84213 34187**.
+- [x] Keep direct email and WhatsApp contact options available.
+- [ ] Verify the complete flow on mobile and desktop, including WhatsApp app and WhatsApp Web handoff.
 
-**Important:** Do not publish a form until the complete submission flow has been implemented and tested. A visual-only form is not acceptable.
+### Submission behaviour
+The website does not send a message in the background. It opens WhatsApp with a prefilled message; the visitor reviews the message and presses **Send** in WhatsApp. This avoids collecting personal information or requiring a server-side form endpoint for this simple inquiry flow.
 
 **Acceptance criteria**
-- A real submission reaches the configured destination.
-- Invalid, failed, and successful submissions produce understandable states.
-- Spam controls and notifications are verified.
-- Analytics counts successful inquiries without recording unnecessary personal data.
+- Visitors can complete the inquiry in two short steps.
+- Service selection supports multiple choices.
+- A budget selection is required.
+- The generated message includes all selected services and the chosen budget.
+- The WhatsApp destination is exactly +91 84213 34187.
+- The visitor is clearly told that they must press Send in WhatsApp.
 
-**Deliverable:** A reliable project inquiry path.
+**Deliverable:** A two-step project inquiry flow that hands off to WhatsApp.
+
+**Implementation update:** Replaced the previous email-only contact placeholder with a two-step Astro form. Step one collects service interest (App, Website, AI; multiple selections allowed). Step two collects a budget range in INR. The form validates both steps and creates a URL-encoded WhatsApp message for +91 84213 34187. No API endpoint, database, or server-side submission is required. WhatsApp requires the visitor to press Send after reviewing the prefilled message.
 
 ## Phase 7 — Engineering architecture and code cleanup
 
