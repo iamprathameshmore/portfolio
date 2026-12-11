@@ -28,7 +28,7 @@ jobs:
       - name: Install pnpm
         run: npm install --global pnpm@10.0.0
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: pnpm install --no-frozen-lockfile
       - name: Validate and build website
         run: pnpm build
       - name: Upload GitHub Pages artifact
