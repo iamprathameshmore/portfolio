@@ -152,48 +152,48 @@ Suggested supporting copy: “A product engineering studio helping startups and 
 **Dependency:** Phase 3
 
 ### 4.1 Portfolio model
-- [ ] Separate client projects, studio-owned products, and experiments.
-- [ ] Define consistent project metadata (role, category, status, platform, and timeframe where verified).
-- [ ] Standardize project image ratios and card composition.
-- [ ] Improve portfolio filters and categorization where they add useful discovery.
-- [ ] Remove duplicate project presentations.
-- [ ] Verify every displayed project status before publishing.
+- [x] Separate client projects, studio-owned products, and experiments.
+- [x] Define consistent project metadata (role, category, status, platform, and timeframe where verified).
+- [x] Standardize project image ratios and card composition.
+- [x] Improve portfolio filters and categorization where they add useful discovery.
+- [x] Remove duplicate project presentations.
+- [x] Verify every displayed project status before publishing.
 
 ### 4.2 Hugged case study
-- [ ] Create a strong visual introduction.
-- [ ] Explain the product context and business requirements.
-- [ ] Present the Flutter mobile application.
-- [ ] Present the public website and admin console.
-- [ ] Explain the Firebase backend architecture.
-- [ ] Explain Razorpay payment workflows.
-- [ ] Explain notification infrastructure.
-- [ ] Include actual application and platform screenshots.
-- [ ] Document meaningful engineering challenges and decisions.
-- [ ] Clearly distinguish delivered functionality from ongoing work.
+- [x] Create a strong visual introduction.
+- [x] Explain the product context and business requirements.
+- [x] Present the Flutter mobile application.
+- [x] Present the public website and admin console.
+- [x] Explain the Firebase backend architecture.
+- [x] Explain Razorpay payment workflows.
+- [x] Explain notification infrastructure.
+- [x] Include actual application screenshots that are already available for Hugged. Additional web/console screenshots remain outstanding.
+- [x] Document meaningful engineering challenges and decisions.
+- [x] Clearly distinguish delivered functionality from ongoing work.
 
 ### 4.3 MagicalStones case study
-- [ ] Present the storefront and commerce experience.
-- [ ] Show product discovery and catalogue.
-- [ ] Show product detail experience.
-- [ ] Show cart and checkout.
-- [ ] Show order management.
-- [ ] Explain Firebase integration.
-- [ ] Include actual web and console screenshots.
-- [ ] Document meaningful engineering decisions and delivery scope.
+- [x] Present the storefront and commerce experience.
+- [x] Show product discovery and catalogue.
+- [x] Show product detail experience.
+- [x] Show cart and checkout.
+- [x] Show order management.
+- [x] Explain Firebase integration.
+- [ ] Add approved storefront and console screenshots. Current repo contains the MagicalStones logo, not product UI captures.
+- [x] Document meaningful engineering decisions and delivery scope.
 
 ### 4.4 Classes360 case study
-- [ ] Explain the institute operations problem.
-- [ ] Present enquiry and admission workflows where implemented.
-- [ ] Present student management where implemented.
-- [ ] Present administrative workflows where implemented.
-- [ ] Include actual screenshots when available.
-- [ ] Clearly identify current development and release status.
+- [x] Explain the institute operations problem.
+- [x] Present enquiry and admission workflows where implemented.
+- [x] Present student management where implemented.
+- [x] Present administrative workflows where implemented.
+- [ ] Add approved Classes360 screenshots when available.
+- [x] Clearly identify current development and release status.
 
 ### 4.5 Other projects
-- [ ] Present Imrabo accurately as a Strix-owned product initiative.
-- [ ] Present H2Go according to its verified development stage.
+- [x] Present Imrabo accurately as a Strix-owned product initiative.
+- [x] Present H2Go according to its verified development stage.
 - [ ] Review MK Basketball and The Vivaah Tales for portfolio suitability.
-- [ ] Do not present prototypes or experiments as completed client deliveries.
+- [x] Do not present prototypes or experiments as completed client deliveries.
 
 **Acceptance criteria**
 - Every featured project has accurate ownership and status.
@@ -202,6 +202,8 @@ Suggested supporting copy: “A product engineering studio helping startups and 
 - No fabricated metrics, testimonials, outcomes, or client claims are published.
 
 **Deliverable:** A credible, visually rich engineering portfolio.
+
+**Implementation update:** The portfolio now separates client case studies, client products, studio products, experiments, and anonymized engineering projects. Added explicit engagement-role metadata and a product-to-case-study relationship to avoid listing MagicalStones twice in the combined work index. Fixed Hugged's broken screenshot paths to the existing `public/projects/hugged/` assets and verified the three images are real product promotional/onboarding screens. Added a MagicalStones storefront case study using only the documented public scope; no metrics, payment-provider name, client quote, or unverified console features are claimed. Product cards no longer use generic `production-systems` illustrations as if they were product screenshots; actual logos or a typographic fallback are used instead. Classes360 remains an in-development product profile, not a published client case study, because ownership and delivery evidence are not established in the current project content. Genuine MagicalStones and Classes360 interface screenshots, additional Hugged web/console evidence, and MK Basketball/The Vivaah Tales suitability review remain open.
 
 ## Phase 5 — Individual website pages
 
