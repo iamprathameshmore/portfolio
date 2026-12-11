@@ -30,6 +30,13 @@ function resolveLocalReference(reference, sourceFile) {
 }
 
 await walk(root);
+for (const requiredFile of ["robots.txt", "sitemap-index.xml", "manifest.webmanifest"]) {
+  try {
+    if (!(await stat(path.join(root, requiredFile))).isFile()) errors.push(`dist/${requiredFile}: required SEO/PWA file is not a file`);
+  } catch {
+    errors.push(`dist/${requiredFile}: required SEO/PWA file is missing`);
+  }
+}
 if (htmlFiles.length === 0) {
   console.error("No HTML pages found in dist/. Run the Astro build first.");
   process.exit(1);
