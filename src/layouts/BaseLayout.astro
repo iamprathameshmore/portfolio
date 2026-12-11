@@ -35,15 +35,32 @@ const imageUrl = image.startsWith("http") ? image : new URL(image.replace(/^\/+/
       rel="stylesheet"
     />
     <meta name="google-site-verification" content="XYbyKLBHW3PZdw1mV5blRRFOitmljTxwnaxh9OQVSYQ" />
-    <!-- Google Tag Manager -->
+    <!-- Google Tag Manager loads only after optional analytics consent. -->
     <script is:inline>
-      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-      })(window,document,'script','dataLayer','GTM-WWTK2ZQX');
+      (() => {
+        const containerId = "GTM-WWTK2ZQX";
+        let loaded = false;
+        const loadTagManager = () => {
+          if (loaded) return;
+          loaded = true;
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+          const firstScript = document.getElementsByTagName("script")[0];
+          const script = document.createElement("script");
+          script.async = true;
+          script.src = "https://www.googletagmanager.com/gtm.js?id=" + containerId;
+          firstScript.parentNode?.insertBefore(script, firstScript);
+        };
+        try {
+          if (localStorage.getItem("strix-cookie-choice-v1") === "all") loadTagManager();
+        } catch {
+          // No optional tracking when browser storage is unavailable.
+        }
+        window.addEventListener("strix:cookie-choice", (event) => {
+          if (event.detail?.choice === "all") loadTagManager();
+        });
+      })();
     </script>
-    <!-- End Google Tag Manager -->
     <meta name="description" content={description} />
     <meta name="keywords" content="product engineering, software development, custom software, MVP development, AI engineering, backend engineering, software architecture, NestJS, Next.js, Flutter, Firebase, MongoDB, PostgreSQL, GCP, AWS, Pune" />
     <meta name="theme-color" content="#FAF8F3" />
