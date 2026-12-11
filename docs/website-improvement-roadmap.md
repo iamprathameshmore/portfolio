@@ -59,16 +59,16 @@ The intended result is a focused, premium product engineering studio website. Us
 **Dependency:** Phase 1
 
 ### Tasks
-- [ ] Redesign navigation to be minimal and commercially focused.
-- [ ] Use the Strix logo and wordmark consistently.
-- [ ] Consolidate primary navigation to Home, Work, Services, About, Insights, and Contact.
-- [ ] Add a prominent “Discuss a Project” CTA.
-- [ ] Reduce the navigation prominence of Tools and Products; retain access through appropriate secondary destinations.
-- [ ] Improve mobile navigation, keyboard operation, and accessible labels.
-- [ ] Standardize active navigation states.
-- [ ] Verify theme-toggle placement and behaviour.
-- [ ] Redesign the footer with studio description, contact details, navigation, and social links.
-- [ ] Ensure the shared header and footer behave consistently across every public route.
+- [x] Redesign navigation to be minimal and commercially focused.
+- [x] Use the Strix logo and wordmark consistently.
+- [x] Consolidate primary navigation to Home, Work, Services, About, Insights, and Contact.
+- [x] Add a prominent “Discuss a Project” CTA.
+- [x] Reduce the navigation prominence of Tools and Products; retain access through appropriate secondary destinations.
+- [x] Improve mobile navigation, keyboard operation, and accessible labels.
+- [x] Standardize active navigation states.
+- [x] Verify theme-toggle placement and behaviour.
+- [x] Redesign the footer with studio description, contact details, navigation, and social links.
+- [x] Ensure the shared header and footer behave consistently across every public route.
 
 **Acceptance criteria**
 - All primary routes are reachable in desktop and mobile navigation.
@@ -76,6 +76,8 @@ The intended result is a focused, premium product engineering studio website. Us
 - CTA, theme toggle, active states, header, and footer work consistently across pages.
 
 **Deliverable:** A consistent site-wide shell.
+
+**Implementation update:** The primary navigation now prioritizes Home, Work, Services, About, and Insights, with a prominent Discuss a Project action. Products and developer tools are secondary footer destinations. Active route states, mobile menu state/keyboard dismissal, semantic theme tokens, and the shared responsive footer have been implemented. Route-by-route visual QA remains outstanding.
 
 ## Phase 3 — Homepage redesign
 
