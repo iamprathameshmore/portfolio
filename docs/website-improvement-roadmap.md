@@ -38,7 +38,7 @@ The intended result is a focused, premium product engineering studio website. Us
 - [x] Load a monospace font for technical labels.
 - [x] Define a consistent type scale for display, headings, body, captions, and metadata.
 - [x] Standardize content widths, grid, responsive spacing, and breakpoints.
-- [x] Standardize borders, shadows, radii, surfaces, buttons, links, hover, focus, and transitions.
+- [ ] Migrate shared component borders, shadows, radii, surfaces, buttons, links, hover, focus, and transitions to the new tokens.
 - [x] Define shared light/dark semantic tokens and theme behaviour.
 - [ ] Visually verify both themes across mobile, tablet, and desktop after browser QA.
 - [x] Document the final design tokens and usage rules.
@@ -51,7 +51,7 @@ The intended result is a focused, premium product engineering studio website. Us
 
 **Deliverable:** A documented, consistent Strix design system.
 
-**Implementation update:** The global token layer now owns the brand palette, semantic surfaces, typography, layout, radius, shadow, and transition tokens. Legacy portfolio variables are aliases to the same tokens. Instrument Serif and Geist Mono are explicitly loaded in the shared layout; Inter Variable remains locally bundled. Visual browser QA remains outstanding.
+**Implementation update:** The global token layer now owns the brand palette, semantic surfaces, typography, layout, radius, shadow, and transition tokens. Legacy portfolio variables are aliases to the same tokens. Instrument Serif and Geist Mono are explicitly loaded in the shared layout; Inter Variable remains locally bundled. Shared component migration to every new radius/shadow/transition token and visual browser QA remain outstanding.
 
 ## Phase 2 — Header, navigation, and footer
 
