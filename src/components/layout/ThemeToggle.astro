@@ -20,7 +20,7 @@ const { class: className = "" } = Astro.props;
     document.documentElement.classList.toggle("dark", dark);
     document.documentElement.style.colorScheme = theme;
     const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-    themeColor?.setAttribute("content", dark ? "#151412" : "#FBFAF8");
+    themeColor?.setAttribute("content", dark ? "#151412" : "#FAF8F3");
     document.querySelectorAll<HTMLButtonElement>("[data-theme-toggle]").forEach(button => {
       button.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
       button.setAttribute("title", dark ? "Switch to light mode" : "Switch to dark mode");

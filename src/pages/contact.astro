@@ -1,9 +1,204 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
-<BaseLayout title="Contact & Project Inquiry | Strix Engineering Studio" description="Start a software engineering project with Strix Engineering Studio.">
-<section class="section-space"><div class="strix-container space-y-12"><header class="max-w-4xl space-y-5 border-b border-border pb-8"><p class="editorial-meta text-primary">Project Inquiry</p><h1 class="editorial-serif type-display-lg">Let's build something that works beyond launch.</h1><p class="text-sm text-muted-foreground sm:text-base">Tell us what you're building, what needs to improve, or where your current product is facing engineering challenges.</p></header>
-<div class="grid gap-10 lg:grid-cols-12 lg:gap-12"><aside class="space-y-6 lg:col-span-4"><div class="border border-border bg-card p-6"><span class="font-mono text-[10px] uppercase tracking-[.24em] text-primary">DIRECT CHANNELS</span><h2 class="editorial-serif mt-2 text-2xl">Contact the studio</h2><p class="mt-2 text-sm text-muted-foreground">Reach Strix directly by email or phone, or use the inquiry channel below.</p><div class="mt-6 space-y-4 border-t border-border pt-5 text-sm"><div><p class="editorial-meta text-muted-foreground">Email</p><a href="mailto:team@strix.website">team@strix.website</a></div><div><p class="editorial-meta text-muted-foreground">Phone & WhatsApp</p><a href="tel:+918421334187">+91 84213 34187</a></div><div><p class="editorial-meta text-muted-foreground">Studio Location</p><p>India · Global Remote Delivery</p></div></div></div></aside>
-<div class="lg:col-span-8 border border-border bg-card p-6 sm:p-8"><span class="editorial-meta text-primary">PROJECT INQUIRY FORM</span><h2 class="editorial-serif mt-3 text-2xl">Tell us about the work.</h2><p class="mt-3 text-sm text-muted-foreground">The legacy Next.js form posted to a private server API. The Astro migration intentionally does not send project data to a placeholder endpoint. Use the direct email channel until a verified form provider or endpoint is configured.</p><a href="mailto:team@strix.website?subject=Strix%20Project%20Inquiry" class="mt-6 inline-flex border border-primary bg-primary px-5 py-3 text-sm font-semibold">Email a project inquiry ↗</a></div>
-</div></div></section>
+
+<BaseLayout
+  title="Contact | Strix Engineering Studio"
+  description="Tell Strix Engineering Studio whether you need an app, website, or AI solution and share your project budget."
+  canonical="/contact/"
+>
+  <section class="section-space">
+    <div class="strix-container space-y-12">
+      <header class="max-w-4xl space-y-5 border-b border-border pb-8">
+        <p class="editorial-meta text-primary">Project Inquiry</p>
+        <h1 class="editorial-serif type-display-lg">What are you looking to<br /><em>build next?</em></h1>
+        <p class="text-sm text-muted-foreground sm:text-base">
+          Choose the service you need, share your budget, and continue the conversation with Strix on WhatsApp.
+        </p>
+      </header>
+
+      <div class="grid gap-10 lg:grid-cols-12 lg:gap-12">
+        <aside class="space-y-6 lg:col-span-4">
+          <div class="border border-border bg-card p-6">
+            <span class="font-mono text-[10px] uppercase tracking-[.24em] text-primary">DIRECT CHANNELS</span>
+            <h2 class="editorial-serif mt-2 text-2xl">Contact the studio</h2>
+            <p class="mt-2 text-sm text-muted-foreground">Prefer a direct conversation? Reach the studio using either channel.</p>
+            <div class="mt-6 space-y-4 border-t border-border pt-5 text-sm">
+              <div>
+                <p class="editorial-meta text-muted-foreground">WhatsApp & Phone</p>
+                <a href="https://wa.me/918421334187" target="_blank" rel="noopener noreferrer">+91 84213 34187 ↗</a>
+              </div>
+              <div>
+                <p class="editorial-meta text-muted-foreground">Email</p>
+                <a href="mailto:team@strix.website">team@strix.website</a>
+              </div>
+              <div>
+                <p class="editorial-meta text-muted-foreground">Location</p>
+                <p>India · Remote collaboration</p>
+              </div>
+            </div>
+          </div>
+          <div class="border border-border bg-card p-6">
+            <p class="editorial-meta text-primary">A SIMPLE START</p>
+            <h2 class="editorial-serif mt-2 text-2xl">No lengthy brief required.</h2>
+            <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
+              These two steps give us enough context to start a conversation. We can clarify requirements, scope, and next steps together on WhatsApp.
+            </p>
+          </div>
+        </aside>
+
+        <div class="lg:col-span-8 border border-border bg-card p-6 sm:p-8">
+          <div class="flex items-center justify-between gap-4">
+            <div>
+              <span class="editorial-meta text-primary">PROJECT INQUIRY</span>
+              <h2 class="editorial-serif mt-2 text-2xl">Let's understand what you need.</h2>
+            </div>
+            <p id="inquiry-step-label" class="shrink-0 font-mono text-xs text-muted-foreground" aria-live="polite">STEP 01 / 02</p>
+          </div>
+
+          <div class="mt-6 h-1 w-full overflow-hidden bg-muted" aria-hidden="true">
+            <div id="inquiry-progress" class="h-full w-1/2 bg-primary transition-all duration-200"></div>
+          </div>
+
+          <form id="strix-inquiry-form" class="mt-8">
+            <section id="inquiry-step-one" aria-labelledby="inquiry-services-title">
+              <p class="editorial-meta text-muted-foreground">01 — SERVICE</p>
+              <h3 id="inquiry-services-title" class="editorial-serif mt-2 text-3xl">What would you like us to build?</h3>
+              <p class="mt-2 text-sm text-muted-foreground">Select all services that apply.</p>
+
+              <fieldset class="mt-6 grid gap-3 sm:grid-cols-3">
+                <legend class="sr-only">Choose services</legend>
+                {[
+                  { value: "Mobile App", title: "App", detail: "iOS, Android or cross-platform" },
+                  { value: "Website", title: "Website", detail: "Websites and web applications" },
+                  { value: "AI Solution", title: "AI", detail: "AI products and integrations" },
+                ].map((service) => (
+                  <label class="group flex cursor-pointer flex-col gap-3 border border-border bg-background p-5 transition hover:border-primary has-[:checked]:border-primary has-[:checked]:bg-primary/5">
+                    <input class="size-4 accent-[var(--primary)]" type="checkbox" name="services" value={service.value} />
+                    <span class="editorial-serif text-2xl">{service.title}</span>
+                    <span class="text-xs leading-relaxed text-muted-foreground">{service.detail}</span>
+                  </label>
+                ))}
+              </fieldset>
+
+              <p id="inquiry-service-error" class="mt-3 hidden text-sm text-red-600" role="alert">Select at least one service to continue.</p>
+              <div class="mt-8 flex justify-end">
+                <button id="inquiry-next" type="button" class="inline-flex items-center gap-2 border border-primary bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition hover:opacity-90">
+                  Continue <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </section>
+
+            <section id="inquiry-step-two" class="hidden" aria-labelledby="inquiry-budget-title" hidden>
+              <p class="editorial-meta text-muted-foreground">02 — BUDGET</p>
+              <h3 id="inquiry-budget-title" class="editorial-serif mt-2 text-3xl">What budget have you planned?</h3>
+              <p class="mt-2 text-sm text-muted-foreground">Choose the closest range. We can discuss the final scope and estimate separately.</p>
+
+              <fieldset class="mt-6 space-y-3">
+                <legend class="sr-only">Select your project budget in Indian rupees</legend>
+                {[
+                  "Below ₹50,000",
+                  "₹50,000 – ₹1,00,000",
+                  "₹1,00,000 – ₹3,00,000",
+                  "₹3,00,000 – ₹5,00,000",
+                  "₹5,00,000+",
+                  "Not sure yet — need guidance",
+                ].map((budget) => (
+                  <label class="flex cursor-pointer items-center gap-3 border border-border bg-background px-4 py-3 text-sm transition hover:border-primary has-[:checked]:border-primary has-[:checked]:bg-primary/5">
+                    <input class="size-4 accent-[var(--primary)]" type="radio" name="budget" value={budget} />
+                    <span>{budget}</span>
+                  </label>
+                ))}
+              </fieldset>
+
+              <p id="inquiry-budget-error" class="mt-3 hidden text-sm text-red-600" role="alert">Select a budget range to continue to WhatsApp.</p>
+              <div class="mt-8 flex flex-wrap items-center justify-between gap-3">
+                <button id="inquiry-back" type="button" class="border border-border px-5 py-3 text-sm font-medium transition hover:border-primary">← Back</button>
+                <button type="submit" class="inline-flex items-center gap-2 border border-primary bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition hover:opacity-90">
+                  Continue on WhatsApp <span aria-hidden="true">↗</span>
+                </button>
+              </div>
+              <p class="mt-4 text-xs leading-relaxed text-muted-foreground">
+                WhatsApp will open with a message prepared from your selections. Review it and press Send in WhatsApp to submit your inquiry.
+              </p>
+            </section>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const form = document.querySelector<HTMLFormElement>("#strix-inquiry-form");
+    const stepOne = document.querySelector<HTMLElement>("#inquiry-step-one");
+    const stepTwo = document.querySelector<HTMLElement>("#inquiry-step-two");
+    const stepLabel = document.querySelector<HTMLElement>("#inquiry-step-label");
+    const progress = document.querySelector<HTMLElement>("#inquiry-progress");
+    const serviceError = document.querySelector<HTMLElement>("#inquiry-service-error");
+    const budgetError = document.querySelector<HTMLElement>("#inquiry-budget-error");
+
+    const showStep = (step: 1 | 2) => {
+      const first = step === 1;
+      stepOne?.classList.toggle("hidden", !first);
+      stepOne?.toggleAttribute("hidden", !first);
+      stepTwo?.classList.toggle("hidden", first);
+      stepTwo?.toggleAttribute("hidden", first);
+      if (stepLabel) stepLabel.textContent = `STEP 0${step} / 02`;
+      progress?.classList.toggle("w-1/2", first);
+      progress?.classList.toggle("w-full", !first);
+    };
+
+    document.querySelector("#inquiry-next")?.addEventListener("click", () => {
+      const selected = form?.querySelectorAll<HTMLInputElement>('input[name="services"]:checked');
+      if (!selected?.length) {
+        serviceError?.classList.remove("hidden");
+        return;
+      }
+      serviceError?.classList.add("hidden");
+      showStep(2);
+      document.querySelector("#inquiry-budget-title")?.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+
+    document.querySelector("#inquiry-back")?.addEventListener("click", () => showStep(1));
+
+    form?.addEventListener("change", (event) => {
+      const target = event.target;
+      if (target instanceof HTMLInputElement && target.name === "services") {
+        serviceError?.classList.add("hidden");
+      }
+      if (target instanceof HTMLInputElement && target.name === "budget") {
+        budgetError?.classList.add("hidden");
+      }
+    });
+
+    form?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const selectedServices = Array.from(form.querySelectorAll<HTMLInputElement>('input[name="services"]:checked')).map((input) => input.value);
+      const selectedBudget = form.querySelector<HTMLInputElement>('input[name="budget"]:checked')?.value;
+
+      if (!selectedServices.length) {
+        showStep(1);
+        serviceError?.classList.remove("hidden");
+        return;
+      }
+      if (!selectedBudget) {
+        budgetError?.classList.remove("hidden");
+        return;
+      }
+
+      const message = [
+        "Hello Strix Engineering Studio,",
+        "",
+        "I would like to discuss a project.",
+        "",
+        `Service required: ${selectedServices.join(", ")}`,
+        `Estimated budget: ${selectedBudget}`,
+        "",
+        "Please let me know the next steps.",
+      ].join("\n");
+
+      const whatsappUrl = `https://wa.me/918421334187?text=${encodeURIComponent(message)}`;
+      window.location.assign(whatsappUrl);
+    });
+  </script>
 </BaseLayout>

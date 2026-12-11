@@ -18,15 +18,15 @@ const schema = {
 <script type="application/ld+json" set:html={JSON.stringify(schema)} />
 <section class="section-space"><div class="strix-container space-y-10">
   <nav aria-label="Breadcrumb" class="font-mono text-xs text-muted-foreground"><a href="/" class="hover:text-primary">Home</a> <span class="mx-2">/</span><a href="/services/" class="hover:text-primary">Services</a> <span class="mx-2">/</span><span class="text-foreground">{page.title}</span></nav>
-  <header class="max-w-4xl space-y-5 border-b border-border pb-8"><p class="editorial-meta text-primary">{page.eyebrow}</p><h1 class="editorial-serif type-display-lg">{page.title}</h1><p class="body-large max-w-3xl text-muted-foreground">{page.description}</p></header>
+  <header class="max-w-4xl space-y-5 border-b border-border pb-8"><p class="editorial-meta text-primary">{page.eyebrow}</p><h1 class="editorial-serif type-display-lg">{page.title}</h1><p class="body-large max-w-3xl text-muted-foreground">{page.description}</p><a href="/contact/" class="inline-flex min-h-11 items-center border border-primary bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground">Discuss this requirement ↗</a></header>
   <div class="grid gap-8 lg:grid-cols-12">
     <main class="space-y-8 border border-border bg-card p-6 shadow-sm sm:p-8 lg:col-span-8">
       {[
-        ["What is this?", page.whatIsThis],
+        ["What this covers", page.whatIsThis],
         ["Who is it for?", page.whoIsItFor],
-        ["What problem does it solve?", page.whatProblemDoesItSolve],
-        ["How does it work?", page.howDoesItWork],
-        ["Why choose Strix?", page.whyChooseStrix]
+        ["The problem it addresses", page.whatProblemDoesItSolve],
+        ["How the work is approached", page.howDoesItWork],
+        ["Strix’s approach", page.whyChooseStrix]
       ].map(([heading, body]) => <section class="border-b border-border/70 pb-6 last:border-0 last:pb-0"><p class="font-mono text-[10px] uppercase tracking-[.22em] text-primary">{heading}</p><p class="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">{body}</p></section>)}
     </main>
     <aside class="space-y-6 lg:col-span-4">
@@ -34,7 +34,6 @@ const schema = {
       {page.faqs.length > 0 && <section class="border border-border bg-card p-5"><p class="font-mono text-[10px] uppercase tracking-[.24em] text-primary">Frequently asked questions</p><div class="mt-4 space-y-4">{page.faqs.map(faq => <details class="border-b border-border pb-3 last:border-0"><summary class="cursor-pointer text-sm font-semibold">{faq.question}</summary><p class="mt-2 text-xs leading-relaxed text-muted-foreground">{faq.answer}</p></details>)}</div></section>}
     </aside>
   </div>
-  {page.evidence.length > 0 && <section class="border border-border bg-surface-warm p-5 sm:p-7"><p class="editorial-meta text-primary">Evidence from Strix work</p><div class="mt-4 grid gap-4 md:grid-cols-2">{page.evidence.map(item => <article class="border border-border bg-background p-4"><h2 class="text-sm font-semibold">{item.label}</h2><p class="mt-2 text-sm leading-relaxed text-muted-foreground">{item.detail}</p></article>)}</div></section>}
   <section class="border border-border bg-surface-warm p-6 sm:p-9"><p class="editorial-meta text-primary">Start with the system</p><h2 class="editorial-serif mt-2 text-3xl">Bring your real constraints into the room.</h2><p class="mt-2 max-w-2xl text-sm text-muted-foreground">Tell us what you are building, where the current system is getting in the way, and what a useful next step looks like.</p><a href="/contact/" class="mt-5 inline-flex border border-primary bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground">Start a project inquiry ↗</a></section>
 </div></section>
 </BaseLayout>

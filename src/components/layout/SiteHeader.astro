@@ -1,41 +1,106 @@
 ---
 import ThemeToggle from "./ThemeToggle.astro";
+
+const pathname = Astro.url.pathname;
+const isActive = (href: string) => {
+  if (href === "/") return pathname === "/";
+  if (href === "/work/") return pathname.startsWith("/work/") || pathname.startsWith("/case-studies/");
+  if (href === "/services/") return pathname.startsWith("/services/");
+  if (href === "/insights/") return pathname.startsWith("/insights/");
+  return pathname === href || pathname === href.replace(/\/$/, "");
+};
+const primaryLinks = [
+  { href: "/", label: "Home" },
+  { href: "/work/", label: "Work" },
+  { href: "/services/", label: "Services" },
+  { href: "/about/", label: "About" },
+  { href: "/insights/", label: "Insights" },
+];
 ---
-<header class="portfolio-nav">
-  <div class="portfolio-nav-inner">
-    <a href="/" aria-label="Strix Engineering Studio home" class="portfolio-nav-brand">
-      <span class="portfolio-nav-mark"><img src="/strix.svg" width="26" height="26" alt="Strix logo"/></span>
-      <span class="portfolio-nav-wordmark"><strong>STRIX</strong><small>Engineering Studio</small></span>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a href="/" aria-label="Strix Engineering Studio home" class="site-brand">
+      <span class="site-brand-mark">
+        <img src="/strix.svg" width="28" height="28" alt="" />
+      </span>
+      <span class="site-brand-wordmark">
+        <strong>STRIX</strong>
+        <small>Engineering Studio</small>
+      </span>
     </a>
-    <nav aria-label="Primary navigation" class="portfolio-nav-links">
-      <a href="/">Home</a>
-      <a href="/work/">Work</a>
-      <a href="/products/">Products</a>
-      <a href="/insights/">Journal</a>
-      <a href="/tools/">Tools</a>
+
+    <nav aria-label="Primary navigation" class="site-primary-nav">
+      {primaryLinks.map((link) => (
+        <a href={link.href} aria-current={isActive(link.href) ? "page" : undefined}>
+          {link.label}
+        </a>
+      ))}
     </nav>
-    <div class="portfolio-nav-actions">
-      <a href="/contact/" class="portfolio-nav-contact">Start a project <span aria-hidden="true">↗</span></a>
-      <div class="portfolio-theme-control"><ThemeToggle /></div>
-      <button id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-navigation" aria-label="Open navigation" class="portfolio-nav-mobile-toggle"><span aria-hidden="true">☰</span></button>
+
+    <div class="site-header-actions">
+      <a href="/contact/" class="site-header-cta">Discuss a project <span aria-hidden="true">↗</span></a>
+      <div class="site-theme-control"><ThemeToggle /></div>
+      <button
+        id="mobile-menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-navigation"
+        aria-label="Open navigation"
+        class="site-mobile-toggle"
+      >
+        <svg class="site-menu-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg class="site-close-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+          <path d="m6 6 12 12M18 6 6 18" />
+        </svg>
+      </button>
     </div>
   </div>
-  <nav id="mobile-navigation" hidden aria-label="Mobile navigation" class="portfolio-nav-mobile">
-    <a href="/">Home</a><a href="/work/">Work</a><a href="/products/">Products</a><a href="/insights/">Journal</a><a href="/tools/">Tools</a><a href="/contact/">Contact</a>
+
+  <nav id="mobile-navigation" hidden aria-label="Mobile navigation" class="site-mobile-nav">
+    {primaryLinks.map((link) => (
+      <a href={link.href} aria-current={isActive(link.href) ? "page" : undefined}>
+        {link.label}
+      </a>
+    ))}
+    <a href="/contact/" aria-current={isActive("/contact/") ? "page" : undefined}>Contact</a>
+    <a href="/contact/" class="site-mobile-cta">Discuss a project <span aria-hidden="true">↗</span></a>
   </nav>
 </header>
+
 <script>
   const toggle = document.querySelector<HTMLButtonElement>("#mobile-menu-toggle");
   const menu = document.querySelector<HTMLElement>("#mobile-navigation");
-  toggle?.addEventListener("click", () => {
-    const open = toggle.getAttribute("aria-expanded") === "true";
-    toggle.setAttribute("aria-expanded", String(!open));
-    toggle.setAttribute("aria-label", open ? "Open navigation" : "Close navigation");
-    if (menu) menu.hidden = open;
-  });
-  menu?.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+
+  const closeMenu = (restoreFocus = false) => {
+    if (!toggle || !menu) return;
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Open navigation");
     menu.hidden = true;
-    toggle?.setAttribute("aria-expanded", "false");
-    toggle?.setAttribute("aria-label", "Open navigation");
-  }));
+    if (restoreFocus) toggle.focus();
+  };
+
+  toggle?.addEventListener("click", () => {
+    if (!toggle || !menu) return;
+    const shouldOpen = toggle.getAttribute("aria-expanded") !== "true";
+    toggle.setAttribute("aria-expanded", String(shouldOpen));
+    toggle.setAttribute("aria-label", shouldOpen ? "Close navigation" : "Open navigation");
+    menu.hidden = !shouldOpen;
+    if (shouldOpen) menu.querySelector<HTMLAnchorElement>("a")?.focus();
+  });
+
+  menu?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => closeMenu());
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && toggle?.getAttribute("aria-expanded") === "true") {
+      closeMenu(true);
+    }
+  });
+
+  window.matchMedia("(min-width: 901px)").addEventListener("change", (event) => {
+    if (event.matches) closeMenu();
+  });
 </script>

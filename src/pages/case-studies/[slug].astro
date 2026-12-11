@@ -14,22 +14,28 @@ const { Content } = await render(study);
     <nav class="text-xs text-muted-foreground"><a href="/case-studies/" class="hover:text-primary">Case studies</a><span class="px-2">/</span>{study.data.title}</nav>
     <header class="grid gap-8 border-b border-border pb-10 lg:grid-cols-[1.1fr_.9fr] lg:items-end">
       <div class="space-y-5">
-        <p class="editorial-meta text-primary">{study.data.category} · {study.data.visibility === "anonymized" ? "Anonymized client project" : study.data.client || "Selected work"}</p>
+        <p class="editorial-meta text-primary">{study.data.category} · {study.data.visibility === "anonymized" ? "Anonymized client project" : study.data.client || "Client not named"}</p>
+        {study.data.engagementRole && <p class="text-sm text-muted-foreground">{study.data.engagementRole}</p>}
         <h1 class="editorial-serif type-display-lg">{study.data.title}</h1>
         <p class="body-large max-w-3xl text-muted-foreground">{study.data.subtitle}</p>
         <div class="flex flex-wrap gap-2">
           {study.data.platforms.map((platform) => <span class="rounded-full border border-border px-3 py-1.5 text-xs text-muted-foreground">{platform}</span>)}
         </div>
+        <div class="grid grid-cols-2 gap-3 border-t border-border pt-4 sm:grid-cols-3">
+          <div><p class="editorial-meta text-primary">Engagement</p><p class="mt-1 text-sm">{study.data.visibility === "anonymized" ? "Anonymized" : study.data.client || "Not named"}</p></div>
+          <div><p class="editorial-meta text-primary">Category</p><p class="mt-1 text-sm">{study.data.category}</p></div>
+          <div><p class="editorial-meta text-primary">Platforms</p><p class="mt-1 text-sm">{study.data.platforms.length} documented</p></div>
+        </div>
         <a href="/contact/" class="inline-flex min-h-11 items-center border border-primary bg-primary px-4 py-2 text-sm font-medium text-primary-foreground">Discuss similar work ↗</a>
       </div>
-      {study.data.cover && <div class="overflow-hidden border border-border bg-surface-warm"><img src={study.data.cover} alt={study.data.title} class="max-h-[27rem] w-full object-cover"/></div>}
+      {study.data.cover && <div class="overflow-hidden border border-border bg-surface-warm"><img src={study.data.cover} alt={study.data.title} class="max-h-[27rem] w-full object-contain"/></div>}
     </header>
 
     {study.data.media.length > 0 && <section class="space-y-5">
-      <div class="space-y-2"><p class="editorial-meta text-primary">Project evidence</p><h2 class="editorial-serif text-3xl sm:text-4xl">Screens from the work.</h2></div>
+      <div class="space-y-2"><p class="editorial-meta text-primary">Project evidence</p><h2 class="editorial-serif text-3xl sm:text-4xl">Product evidence.</h2></div>
       <div class="grid gap-4 md:grid-cols-2">
         {study.data.media.map((asset) => <figure class="overflow-hidden border border-border bg-card">
-          {asset.type === "video" ? <video controls preload="metadata" poster={asset.poster} class="aspect-video w-full bg-black"><source src={asset.src}/></video> : <img src={asset.src} alt={asset.alt} loading="lazy" class="aspect-video w-full bg-surface-warm object-cover"/>}
+          {asset.type === "video" ? <video controls preload="metadata" poster={asset.poster} class="aspect-video w-full bg-black"><source src={asset.src}/></video> : <img src={asset.src} alt={asset.alt} loading="lazy" class="max-h-[38rem] w-full bg-surface-warm object-contain"/>}
           {(asset.caption || asset.platform) && <figcaption class="flex flex-wrap justify-between gap-2 p-3 text-xs text-muted-foreground"><span>{asset.caption || asset.alt}</span>{asset.platform && <span class="uppercase tracking-wider">{asset.platform}</span>}</figcaption>}
         </figure>)}
       </div>
