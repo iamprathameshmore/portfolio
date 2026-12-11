@@ -25,22 +25,23 @@ The intended result is a focused, premium product engineering studio website. Us
 **Priority:** P0 · Critical
 
 ### Tasks
-- [ ] Consolidate CSS variables into one source of design tokens.
-- [ ] Remove duplicate and conflicting colour definitions.
-- [ ] Standardize the Strix palette:
+- [x] Consolidate CSS variables into one source of design tokens.
+- [x] Remove duplicate and conflicting colour definitions.
+- [x] Standardize the Strix palette:
   - Burnt orange: `#F7931E`
   - Antique gold: `#D4AF75`
   - Deep brown: `#2A1E17`
   - Warm white: `#FAF8F3`
-- [ ] Remove the conflicting portfolio accent `#E97937`, or explicitly document its semantic role and permitted usage.
-- [ ] Explicitly load Instrument Serif (or an approved display alternative).
-- [ ] Explicitly load Inter Variable for body typography.
-- [ ] Load a monospace font for technical labels.
-- [ ] Define a consistent type scale for display, headings, body, captions, and metadata.
-- [ ] Standardize content widths, grid, responsive spacing, and breakpoints.
-- [ ] Standardize borders, shadows, radii, surfaces, buttons, links, hover, focus, and transitions.
-- [ ] Define consistent light/dark theme behaviour and test both themes.
-- [ ] Document the final design tokens and usage rules.
+- [x] Remove the conflicting portfolio accent `#E97937`, or explicitly document its semantic role and permitted usage.
+- [x] Explicitly load Instrument Serif (or an approved display alternative).
+- [x] Explicitly load Inter Variable for body typography.
+- [x] Load a monospace font for technical labels.
+- [x] Define a consistent type scale for display, headings, body, captions, and metadata.
+- [x] Standardize content widths, grid, responsive spacing, and breakpoints.
+- [x] Standardize borders, shadows, radii, surfaces, buttons, links, hover, focus, and transitions.
+- [x] Define shared light/dark semantic tokens and theme behaviour.
+- [ ] Visually verify both themes across mobile, tablet, and desktop after browser QA.
+- [x] Document the final design tokens and usage rules.
 
 **Acceptance criteria**
 - There is one documented source of truth for global design tokens.
@@ -49,6 +50,8 @@ The intended result is a focused, premium product engineering studio website. Us
 - Core components render consistently in both supported themes and at mobile, tablet, and desktop widths.
 
 **Deliverable:** A documented, consistent Strix design system.
+
+**Implementation update:** The global token layer now owns the brand palette, semantic surfaces, typography, layout, radius, shadow, and transition tokens. Legacy portfolio variables are aliases to the same tokens. Instrument Serif and Geist Mono are explicitly loaded in the shared layout; Inter Variable remains locally bundled. Visual browser QA remains outstanding.
 
 ## Phase 2 — Header, navigation, and footer
 
