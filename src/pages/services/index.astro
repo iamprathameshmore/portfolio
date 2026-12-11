@@ -8,11 +8,11 @@ const groups = [
 ];
 const findService = (slug: string) => servicePages.find((item) => item.slug === slug);
 ---
-<BaseLayout title="Product Engineering Services | Strix Engineering Studio" description="Product discovery, POC and MVP development, full-stack engineering, AI systems, and product modernization." canonical="/services/">
+<BaseLayout title="Product Engineering Services | Strix Engineering Studio" description="Product discovery, technical feasibility, MVP development, web and mobile engineering, backend systems, AI workflows, and product modernization." canonical="/services/">
 <section class="section-space"><div class="strix-container space-y-12">
   <header class="max-w-4xl space-y-5 border-b border-border pb-8">
     <p class="editorial-meta text-primary">Services & engagement</p>
-    <h1 class="editorial-serif type-display-lg">Product engineering for the stage you're at.</h1>
+    <h1 class="editorial-serif type-display-lg">Product engineering for<br/><em>the stage you're at.</em></h1>
     <p class="body-large max-w-3xl text-muted-foreground">From validating an idea to evolving a product in use, Strix brings product thinking and engineering together around what needs to work.</p>
     <a href="/contact/" class="inline-flex min-h-12 items-center gap-3 border border-primary bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground">Discuss a project ↗</a>
   </header>
@@ -24,6 +24,14 @@ const findService = (slug: string) => servicePages.find((item) => item.slug === 
       <ul class="mt-5 space-y-2 border-t border-border pt-4">{group.slugs.map(slug => { const item = findService(slug); return item ? <li><a class="text-sm hover:text-primary" href={`/services/${item.slug}/`}>{item.title} ↗</a></li> : null; })}</ul>
     </section>)}
   </div>
+  <section class="grid gap-8 border-y border-border py-10 md:grid-cols-2">
+    <div><p class="editorial-meta text-primary">How an engagement starts</p><h2 class="editorial-serif mt-3 text-3xl">Scope before commitments.</h2></div>
+    <div class="space-y-4 text-sm leading-relaxed text-muted-foreground">
+      <p>We begin by understanding the product, its users, the existing system, and the constraints that shape the work. The next step may be discovery, a technical review, a focused proof of concept, or a scoped implementation plan.</p>
+      <p>Delivery scope, timeline, responsibilities, and commercial terms are agreed for each engagement. Service descriptions explain areas of capability; they are not fixed packages or guaranteed delivery estimates.</p>
+      <a href="/process/" class="inline-flex text-sm font-medium text-primary">Read the engineering process ↗</a>
+    </div>
+  </section>
   <section class="border-t border-border pt-8">
     <div class="mb-6"><p class="editorial-meta text-primary">Service catalogue</p><h2 class="editorial-serif mt-2 text-3xl">Browse engineering capabilities.</h2></div>
     <div class="grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
