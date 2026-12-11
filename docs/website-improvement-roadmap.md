@@ -167,7 +167,7 @@ Suggested supporting copy: “A product engineering studio helping startups and 
 - [x] Explain the Firebase backend architecture.
 - [x] Explain Razorpay payment workflows.
 - [x] Explain notification infrastructure.
-- [x] Include actual application screenshots that are already available for Hugged. Additional web/console screenshots remain outstanding.
+- [x] Include the verified Hugged mobile OTP verification screen. Public website and admin-console screenshots remain outstanding.
 - [x] Document meaningful engineering challenges and decisions.
 - [x] Clearly distinguish delivered functionality from ongoing work.
 
