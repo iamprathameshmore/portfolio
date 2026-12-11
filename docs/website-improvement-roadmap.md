@@ -66,9 +66,9 @@ The intended result is a focused, premium product engineering studio website. Us
 - [x] Reduce the navigation prominence of Tools and Products; retain access through appropriate secondary destinations.
 - [x] Improve mobile navigation, keyboard operation, and accessible labels.
 - [x] Standardize active navigation states.
-- [x] Verify theme-toggle placement and behaviour.
+- [ ] Visually verify theme-toggle placement and behaviour across supported themes and viewports.
 - [x] Redesign the footer with studio description, contact details, navigation, and social links.
-- [x] Ensure the shared header and footer behave consistently across every public route.
+- [ ] Verify the shared header and footer across every public route.
 
 **Acceptance criteria**
 - All primary routes are reachable in desktop and mobile navigation.
@@ -77,7 +77,7 @@ The intended result is a focused, premium product engineering studio website. Us
 
 **Deliverable:** A consistent site-wide shell.
 
-**Implementation update:** The primary navigation now prioritizes Home, Work, Services, About, and Insights, with a prominent Discuss a Project action. Products and developer tools are secondary footer destinations. Active route states, mobile menu state/keyboard dismissal, semantic theme tokens, and the shared responsive footer have been implemented. Route-by-route visual QA remains outstanding.
+**Implementation update:** The primary navigation now prioritizes Home, Work, Services, About, and Insights, with a prominent Discuss a Project action. Products and developer tools are secondary footer destinations. Active route states, mobile menu state/keyboard dismissal, semantic theme tokens, and the shared responsive footer have been implemented. Theme-toggle visual verification and route-by-route QA remain outstanding.
 
 ## Phase 3 — Homepage redesign
 
