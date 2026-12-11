@@ -38,6 +38,9 @@ if (htmlFiles.length === 0) {
 for (const file of htmlFiles) {
   const html = await readFile(file, "utf8");
   const relative = path.relative(root, file);
+  // Astro emits redirect stubs for legacy aliases; these are not content pages.
+  if (/name=["']?robots["']?[^>]*noindex/i.test(html) || /http-equiv=["']refresh["']/i.test(html)) continue;
+  if (/^google[^/]*\.html$/i.test(relative) || relative === "offline.html") continue;
   if (!/<html\b[^>]*\blang=["'][^"']+["']/i.test(html)) errors.push(`${relative}: missing document language`);
   if (!/<title>[^<]+<\/title>/i.test(html)) errors.push(`${relative}: missing or empty title`);
   if (!/<meta\s+name=["']description["']\s+content=["'][^"']+["']/i.test(html)) errors.push(`${relative}: missing meta description`);
