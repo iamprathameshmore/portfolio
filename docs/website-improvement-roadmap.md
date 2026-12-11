@@ -221,18 +221,19 @@ Suggested supporting copy: “A product engineering studio helping startups and 
 | `/tools/` | Keep developer tools as a secondary offering. |
 
 ### Shared page tasks
-- [ ] Standardize page headers and section spacing.
-- [ ] Add breadcrumbs where they improve orientation.
-- [ ] Standardize page metadata.
-- [ ] Improve empty states and error pages.
-- [ ] Add relevant related-content links.
-- [ ] Ensure CTA placement is consistent and contextually appropriate.
+- [x] Standardize page headers and section spacing.
+- [x] Add breadcrumbs where they improve orientation.
+- [x] Standardize page metadata.
+- [x] Improve empty states and error pages.
+- [x] Add relevant related-content links.
+- [x] Ensure CTA placement is consistent and contextually appropriate.
 
 **Acceptance criteria**
-- All published routes have consistent layout, metadata, navigation, responsive behaviour, and useful cross-links.
-- No dead links or accidental empty pages remain.
+- [ ] All published routes have consistent layout, metadata, navigation, responsive behaviour, and useful cross-links.
+- [ ] No dead links or accidental empty pages remain.
 
-## Phase 6 — Contact and lead conversion
+
+**Implementation update:** Strengthened the About page with a clear studio positioning statement, working model, principles, and links into services, work, and insights. Reworked Services discovery to explain Validate / Launch / Improve and added an engagement-scoping explanation; service detail pages now share a clearer structure and CTA. Removed the generic “Evidence from Strix work” blocks from service detail pages because several entries contained quantified or outcome claims that were not independently supported by the current public project evidence. Improved Insights with topic filters, client-side title/summary search, an empty state, article author/date metadata, related reading, share links, and contextual CTAs. Updated the 404 page with recovery links. Contact now explains that the static site does not have a verified server-side form endpoint and provides a prefilled direct-email brief instead of implying that a form submission works. The Privacy Policy was corrected to disclose the globally loaded Google Tag Manager container and the fact that the current cookie preference does not gate its loading. Remaining: route-by-route link verification, browser-based responsive/theme QA, confirmation of live Tag Manager container behaviour, and a tested inquiry backend (tracked in Phase 6).## Phase 6 — Contact and lead conversion
 
 **Priority:** P1 · High  
 **Dependency:** Contact page scope confirmed
