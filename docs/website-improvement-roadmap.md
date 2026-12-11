@@ -1,0 +1,413 @@
+# Strix Website — Consolidated Improvement Roadmap
+
+> **Repository:** `strix-engineering-studio/strix-website`  
+> **Production:** https://strix.website  
+> **Current architecture:** Astro 7 + React 19 + MDX + Tailwind CSS 4  
+> **Target:** `main`  
+> **Objective:** Improve visual quality, design consistency, commercial positioning, portfolio presentation, conversion readiness, and engineering maintainability.
+
+The intended result is a focused, premium product engineering studio website. Use Wednesday's clarity, hierarchy, and commercial storytelling as a reference for quality, not as a design to copy.
+
+## Scope and delivery rules
+
+- Execute phases in dependency order; do not redesign downstream components before the design foundation is approved.
+- Keep the current production experience stable while work is in progress.
+- Use verified project facts, screenshots, metrics, client names, testimonials, and delivery status only.
+- Do not add a contact form until the submission endpoint, validation, spam protection, notifications, and success/error states are tested.
+- Keep Astro as the production routing framework. Treat legacy Next.js-era code as audit scope; do not delete it until references and build/runtime usage have been checked.
+- Keep React islands for genuinely interactive UI; use Astro for static page composition and MDX for editorial/case-study content.
+- Avoid adding unnecessary service/repository abstractions or duplicating components.
+- Each phase should be implemented and reviewed independently, with acceptance criteria verified before progressing.
+- This roadmap PR documents and tracks the work; it does not claim the implementation tasks are already complete.
+
+## Phase 1 — Design system and visual foundation
+
+**Priority:** P0 · Critical
+
+### Tasks
+- [ ] Consolidate CSS variables into one source of design tokens.
+- [ ] Remove duplicate and conflicting colour definitions.
+- [ ] Standardize the Strix palette:
+  - Burnt orange: `#F7931E`
+  - Antique gold: `#D4AF75`
+  - Deep brown: `#2A1E17`
+  - Warm white: `#FAF8F3`
+- [ ] Remove the conflicting portfolio accent `#E97937`, or explicitly document its semantic role and permitted usage.
+- [ ] Explicitly load Instrument Serif (or an approved display alternative).
+- [ ] Explicitly load Inter Variable for body typography.
+- [ ] Load a monospace font for technical labels.
+- [ ] Define a consistent type scale for display, headings, body, captions, and metadata.
+- [ ] Standardize content widths, grid, responsive spacing, and breakpoints.
+- [ ] Standardize borders, shadows, radii, surfaces, buttons, links, hover, focus, and transitions.
+- [ ] Define consistent light/dark theme behaviour and test both themes.
+- [ ] Document the final design tokens and usage rules.
+
+**Acceptance criteria**
+- There is one documented source of truth for global design tokens.
+- No unintended conflicting palette or typography definitions remain.
+- Fonts load in production and typography is consistent across pages.
+- Core components render consistently in both supported themes and at mobile, tablet, and desktop widths.
+
+**Deliverable:** A documented, consistent Strix design system.
+
+## Phase 2 — Header, navigation, and footer
+
+**Priority:** P0 · Critical  
+**Dependency:** Phase 1
+
+### Tasks
+- [ ] Redesign navigation to be minimal and commercially focused.
+- [ ] Use the Strix logo and wordmark consistently.
+- [ ] Consolidate primary navigation to Home, Work, Services, About, Insights, and Contact.
+- [ ] Add a prominent “Discuss a Project” CTA.
+- [ ] Reduce the navigation prominence of Tools and Products; retain access through appropriate secondary destinations.
+- [ ] Improve mobile navigation, keyboard operation, and accessible labels.
+- [ ] Standardize active navigation states.
+- [ ] Verify theme-toggle placement and behaviour.
+- [ ] Redesign the footer with studio description, contact details, navigation, and social links.
+- [ ] Ensure the shared header and footer behave consistently across every public route.
+
+**Acceptance criteria**
+- All primary routes are reachable in desktop and mobile navigation.
+- Mobile navigation is keyboard-accessible and does not overflow.
+- CTA, theme toggle, active states, header, and footer work consistently across pages.
+
+**Deliverable:** A consistent site-wide shell.
+
+## Phase 3 — Homepage redesign
+
+**Priority:** P0 · Critical  
+**Dependencies:** Phases 1–2
+
+### 3.1 Hero
+- [ ] Clarify the product engineering positioning and supporting copy.
+- [ ] Evaluate the suggested headline: **“Build products that work beyond launch.”**
+- [ ] Use concise supporting copy describing the studio's work with startups and growing businesses.
+- [ ] Replace the abstract system-map illustration with actual product imagery or a deliberate, art-directed product composition.
+- [ ] Reduce decorative labels and nonessential metadata.
+- [ ] Simplify CTA hierarchy and placement.
+- [ ] Add a concise credibility statement based only on verifiable facts.
+- [ ] Validate the hero at mobile, tablet, and desktop breakpoints.
+
+Suggested supporting copy: “A product engineering studio helping startups and growing businesses design, build, and evolve reliable digital products.”
+
+### 3.2 Credibility
+- [ ] Add a compact credibility strip.
+- [ ] Show verified client engagements and delivery experience.
+- [ ] Highlight relevant engineering capabilities.
+- [ ] Use only verified client names, metrics, and testimonials; omit unsupported claims.
+
+### 3.3 Selected work
+- [ ] Redesign project cards with consistent image ratios and metadata.
+- [ ] Prioritize Hugged, MagicalStones, and Classes360 where current status and evidence support featuring them.
+- [ ] Use actual product screenshots rather than generic decorative imagery.
+- [ ] Increase the visual prominence of selected flagship work.
+- [ ] Reduce excessive technology labels.
+- [ ] Distinguish client engagements from Strix-owned products and experiments.
+- [ ] Link each selected project to its detailed case study.
+
+### 3.4 Services
+- [ ] Consolidate the current capability categories into four understandable service groups:
+  1. Product discovery and architecture.
+  2. Web and platform engineering.
+  3. Mobile application engineering.
+  4. Backend, cloud, and AI systems.
+- [ ] Link each service group to a detailed service page.
+
+### 3.5 Process
+- [ ] Present a clear engineering delivery process: Discovery and research → Product definition and architecture → Engineering and validation → Release and evolution.
+- [ ] Remove repetitive engineering-philosophy statements.
+
+### 3.6 Why Strix
+- [ ] Explain direct engineering ownership.
+- [ ] Explain architecture-first decision-making.
+- [ ] Explain transparent delivery.
+- [ ] Explain long-term product support.
+- [ ] Support differentiators with real examples rather than generic assertions.
+
+### 3.7 Insights and conversion
+- [ ] Feature up to three relevant engineering articles.
+- [ ] Add a strong final CTA.
+- [ ] Make the project inquiry path obvious.
+- [ ] Remove redundant or low-value homepage sections.
+
+**Acceptance criteria**
+- The homepage presents a coherent sequence: positioning → proof → selected work → services → process/differentiation → insights → inquiry.
+- Every major section has a clear purpose and visual hierarchy.
+- Featured claims and project status are verifiable.
+- The page is responsive and the primary CTA is easy to locate.
+
+**Deliverable:** A focused homepage with a clear commercial narrative.
+
+## Phase 4 — Portfolio and case studies
+
+**Priority:** P0 · Critical  
+**Dependency:** Phase 3
+
+### 4.1 Portfolio model
+- [ ] Separate client projects, studio-owned products, and experiments.
+- [ ] Define consistent project metadata (role, category, status, platform, and timeframe where verified).
+- [ ] Standardize project image ratios and card composition.
+- [ ] Improve portfolio filters and categorization where they add useful discovery.
+- [ ] Remove duplicate project presentations.
+- [ ] Verify every displayed project status before publishing.
+
+### 4.2 Hugged case study
+- [ ] Create a strong visual introduction.
+- [ ] Explain the product context and business requirements.
+- [ ] Present the Flutter mobile application.
+- [ ] Present the public website and admin console.
+- [ ] Explain the Firebase backend architecture.
+- [ ] Explain Razorpay payment workflows.
+- [ ] Explain notification infrastructure.
+- [ ] Include actual application and platform screenshots.
+- [ ] Document meaningful engineering challenges and decisions.
+- [ ] Clearly distinguish delivered functionality from ongoing work.
+
+### 4.3 MagicalStones case study
+- [ ] Present the storefront and commerce experience.
+- [ ] Show product discovery and catalogue.
+- [ ] Show product detail experience.
+- [ ] Show cart and checkout.
+- [ ] Show order management.
+- [ ] Explain Firebase integration.
+- [ ] Include actual web and console screenshots.
+- [ ] Document meaningful engineering decisions and delivery scope.
+
+### 4.4 Classes360 case study
+- [ ] Explain the institute operations problem.
+- [ ] Present enquiry and admission workflows where implemented.
+- [ ] Present student management where implemented.
+- [ ] Present administrative workflows where implemented.
+- [ ] Include actual screenshots when available.
+- [ ] Clearly identify current development and release status.
+
+### 4.5 Other projects
+- [ ] Present Imrabo accurately as a Strix-owned product initiative.
+- [ ] Present H2Go according to its verified development stage.
+- [ ] Review MK Basketball and The Vivaah Tales for portfolio suitability.
+- [ ] Do not present prototypes or experiments as completed client deliveries.
+
+**Acceptance criteria**
+- Every featured project has accurate ownership and status.
+- Case studies explain context, scope, implementation, and engineering decisions.
+- Screenshots are genuine and current.
+- No fabricated metrics, testimonials, outcomes, or client claims are published.
+
+**Deliverable:** A credible, visually rich engineering portfolio.
+
+## Phase 5 — Individual website pages
+
+**Priority:** P1 · High
+
+| Route | Required work |
+| --- | --- |
+| `/work/` | Redesign portfolio listing and useful filters. |
+| `/case-studies/` | Improve case-study discovery and presentation. |
+| `/services/` | Create structured service pages. |
+| `/about/` | Explain studio identity, philosophy, and working model. |
+| `/insights/` | Improve article listing and editorial layout. |
+| `/contact/` | Provide a tested project inquiry experience and direct contact options. |
+| `/technology-decisions/` | Explain engineering choices and stack where useful. |
+| `/tools/` | Keep developer tools as a secondary offering. |
+
+### Shared page tasks
+- [ ] Standardize page headers and section spacing.
+- [ ] Add breadcrumbs where they improve orientation.
+- [ ] Standardize page metadata.
+- [ ] Improve empty states and error pages.
+- [ ] Add relevant related-content links.
+- [ ] Ensure CTA placement is consistent and contextually appropriate.
+
+**Acceptance criteria**
+- All published routes have consistent layout, metadata, navigation, responsive behaviour, and useful cross-links.
+- No dead links or accidental empty pages remain.
+
+## Phase 6 — Contact and lead conversion
+
+**Priority:** P1 · High  
+**Dependency:** Contact page scope confirmed
+
+### Tasks
+- [ ] Define the project inquiry flow.
+- [ ] Add fields for name, business email, project type, project description, budget range, expected timeline, and optional company/website.
+- [ ] Implement server-side validation.
+- [ ] Integrate a reliable submission endpoint/provider.
+- [ ] Add spam protection and abuse controls.
+- [ ] Implement clear success and error states.
+- [ ] Configure inquiry notifications and confirm delivery.
+- [ ] Track successful submissions through analytics.
+- [ ] Keep direct email and WhatsApp contact options available.
+
+**Important:** Do not publish a form until the complete submission flow has been implemented and tested. A visual-only form is not acceptable.
+
+**Acceptance criteria**
+- A real submission reaches the configured destination.
+- Invalid, failed, and successful submissions produce understandable states.
+- Spam controls and notifications are verified.
+- Analytics counts successful inquiries without recording unnecessary personal data.
+
+**Deliverable:** A reliable project inquiry path.
+
+## Phase 7 — Engineering architecture and code cleanup
+
+**Priority:** P1 · High
+
+### 7.1 Production architecture
+- [ ] Keep Astro as the single production routing framework.
+- [ ] Audit all legacy Next.js-era source files.
+- [ ] Identify unused Next.js pages and components.
+- [ ] Trace imports, route references, scripts, tests, and build/runtime usage before removing anything.
+- [ ] Remove obsolete homepage implementations only after verifying they are not used.
+- [ ] Remove unused 3D components and animation dependencies only when confirmed unnecessary.
+- [ ] Ensure Astro owns all public routes.
+- [ ] Use React only for genuinely interactive components.
+- [ ] Maintain MDX content collections as the source of truth for editorial content.
+
+### 7.2 Component architecture
+Use the existing architecture consistently:
+
+| Layer | Responsibility |
+| --- | --- |
+| `pages/` | Route definitions |
+| `layouts/` | Shared page layouts |
+| `components/layout/` | Header, footer, and global layout components |
+| `components/sections/` | Page-specific sections |
+| `components/react/` | Interactive React components |
+| `content/` | MDX content |
+| `styles/` | Design tokens and shared styling |
+| `seo/` | SEO configuration and content |
+
+- [ ] Identify reusable components and clear ownership.
+- [ ] Avoid unnecessary component duplication.
+- [ ] Standardize component naming and TypeScript types.
+- [ ] Remove unused CSS after confirming no active usage.
+- [ ] Remove conflicting global styles.
+- [ ] Keep content separate from presentation.
+- [ ] Avoid unnecessary service/repository layers or other abstractions not justified by the current architecture.
+
+**Acceptance criteria**
+- Astro is the only production router.
+- No active route depends on legacy Next.js runtime behaviour.
+- Removed code has no remaining imports or references.
+- Build, type checks, and tests pass after cleanup.
+- Component boundaries remain understandable without unnecessary abstractions.
+
+**Deliverable:** One maintainable Astro architecture without competing production implementations.
+
+## Phase 8 — Responsive UI, accessibility, and performance
+
+**Priority:** P1 · High
+
+### Responsive UI
+- [ ] Review every public page on mobile, tablet, and large desktop widths.
+- [ ] Fix horizontal overflow and clipped content.
+- [ ] Improve mobile typography and spacing.
+- [ ] Verify image sizing, ratios, and cropping.
+- [ ] Review navigation, dialogs, forms, and buttons at touch sizes.
+
+### Accessibility
+- [ ] Use semantic HTML.
+- [ ] Add meaningful image alt text; use empty alt for decorative imagery.
+- [ ] Verify keyboard navigation and visible focus states.
+- [ ] Verify colour contrast.
+- [ ] Respect reduced-motion preferences.
+- [ ] Check heading hierarchy.
+- [ ] Check form labels, instructions, and error announcements.
+
+### Performance
+- [ ] Optimize image formats, dimensions, and delivery.
+- [ ] Use responsive images where appropriate.
+- [ ] Lazy-load below-the-fold images.
+- [ ] Avoid unnecessary client-side JavaScript.
+- [ ] Remove unnecessary animations.
+- [ ] Review font loading and layout shifts.
+- [ ] Review third-party scripts and their impact.
+- [ ] Audit Core Web Vitals.
+- [ ] Test production build performance.
+
+**Acceptance criteria**
+- No major layout defects at agreed viewport sizes.
+- Keyboard and screen-reader basics work on core journeys.
+- No avoidable large assets or unnecessary client bundles remain.
+- Performance is measured on the deployed production site and regressions are addressed.
+
+## Phase 9 — SEO, analytics, and quality assurance
+
+**Priority:** P2 · Important
+
+### SEO and analytics
+- [ ] Review title and meta descriptions across all public pages.
+- [ ] Verify canonical URLs.
+- [ ] Verify sitemap generation and sitemap accessibility.
+- [ ] Verify robots.txt.
+- [ ] Verify Open Graph metadata and social previews.
+- [ ] Add appropriate structured data only where content supports it.
+- [ ] Validate internal links and image URLs.
+- [ ] Check redirects and trailing-slash behaviour.
+- [ ] Verify Google Search Console indexing.
+- [ ] Verify Google Tag Manager configuration.
+- [ ] Verify analytics events and project inquiry conversions.
+
+### QA and release
+- [ ] Add automated link and build checks where practical.
+- [ ] Verify production deployment and custom-domain behaviour.
+- [ ] Check browser console and network errors.
+- [ ] Test core user journeys from homepage to work/case study to inquiry.
+- [ ] Record known issues and confirm they are non-blocking before release.
+
+**Acceptance criteria**
+- SEO assets are reachable and consistent with canonical production URLs.
+- Analytics events fire as expected and conversions are measurable.
+- Production smoke tests pass with no critical console/network errors.
+
+## Recommended implementation order
+
+| Order | Phase | Priority | Completion gate |
+| ---: | --- | --- | --- |
+| 1 | Design system | P0 | Design tokens and typography approved |
+| 2 | Header and footer | P0 | Shared site shell verified |
+| 3 | Homepage | P0 | Homepage narrative and visuals approved |
+| 4 | Portfolio and case studies | P0 | Three flagship case studies are accurate and complete |
+| 5 | Individual pages | P1 | Public pages are consistent and usable |
+| 6 | Contact conversion | P1 | Inquiry flow tested end-to-end |
+| 7 | Architecture cleanup | P1 | Astro-only production architecture verified |
+| 8 | Responsive, accessibility, performance | P1 | Responsive and quality checks pass |
+| 9 | SEO and QA | P2 | Production validation complete |
+
+## Overall release checklist
+
+### Design foundation
+- [ ] Single design-token system
+- [ ] Typography and font loading
+- [ ] Responsive grid and spacing
+- [ ] Shared component styling
+
+### Website experience
+- [ ] Navigation and footer
+- [ ] Homepage redesign
+- [ ] Portfolio redesign
+- [ ] Services and About pages
+- [ ] Insights and Tools pages
+
+### Commercial readiness
+- [ ] Three flagship case studies
+- [ ] Working project inquiry flow
+- [ ] Verified proof and testimonials (or omitted where unavailable)
+- [ ] Conversion tracking
+
+### Engineering quality
+- [ ] Astro as the single production framework
+- [ ] Verified obsolete code removed
+- [ ] Responsive testing
+- [ ] Accessibility testing
+- [ ] Performance and SEO audit
+- [ ] Production deployment verification
+
+## Final recommendation
+
+Do not execute all phases simultaneously. Start with Phase 1, approve the visual direction, and then implement each phase independently.
+
+Track work as separate implementation/review tasks with explicit dependencies and acceptance criteria. This PR targets `main` as requested and serves as the consolidated roadmap; implementation changes should be made in focused commits and reviewed before production release.
+
+**Intended outcome:** Strix should present as a focused, premium product engineering studio with a recognizable brand, credible engineering work, and a clear path for prospective clients to engage.
