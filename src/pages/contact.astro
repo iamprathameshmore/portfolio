@@ -103,7 +103,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
                   "₹3,00,000 – ₹5,00,000",
                   "₹5,00,000+",
                   "Not sure yet — need guidance",
-                ].map((budget, index) => (
+                ].map((budget) => (
                   <label class="flex cursor-pointer items-center gap-3 border border-border bg-background px-4 py-3 text-sm transition hover:border-primary has-[:checked]:border-primary has-[:checked]:bg-primary/5">
                     <input class="size-4 accent-[var(--primary)]" type="radio" name="budget" value={budget} />
                     <span>{budget}</span>
