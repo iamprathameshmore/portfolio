@@ -45,8 +45,8 @@ export const authorityPages: AuthorityContent[] = [
     whyChooseStrix:
       "Strix focuses on systems that stay maintainable after launch, not just code that looks good on day one.",
     related: [
-      { label: "Capabilities", href: "/capabilities" },
-      { label: "Systems", href: "/systems" },
+      { label: "Services", href: "/services/" },
+      { label: "Selected work", href: "/work/" },
       { label: "Products", href: "/products" },
       { label: "Case Studies", href: "/case-studies" },
     ],
@@ -113,7 +113,7 @@ export const authorityPages: AuthorityContent[] = [
       "The studio pairs product thinking with architecture discipline, which lowers delivery and maintenance risk.",
     related: [
       { label: "Process", href: "/process" },
-      { label: "Capabilities", href: "/capabilities" },
+      { label: "Services", href: "/services/" },
       { label: "Products", href: "/products" },
     ],
     faqs: [
@@ -179,7 +179,7 @@ export const authorityPages: AuthorityContent[] = [
       "The studio treats systems as the product, which keeps implementation aligned with outcomes.",
     related: [
       { label: "Process", href: "/process" },
-      { label: "Capabilities", href: "/capabilities" },
+      { label: "Services", href: "/services/" },
       { label: "Case Studies", href: "/case-studies" },
     ],
     faqs: [
