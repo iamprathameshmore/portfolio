@@ -85,34 +85,34 @@ The intended result is a focused, premium product engineering studio website. Us
 **Dependencies:** Phases 1–2
 
 ### 3.1 Hero
-- [ ] Clarify the product engineering positioning and supporting copy.
-- [ ] Evaluate the suggested headline: **“Build products that work beyond launch.”**
-- [ ] Use concise supporting copy describing the studio's work with startups and growing businesses.
-- [ ] Replace the abstract system-map illustration with actual product imagery or a deliberate, art-directed product composition.
-- [ ] Reduce decorative labels and nonessential metadata.
-- [ ] Simplify CTA hierarchy and placement.
-- [ ] Add a concise credibility statement based only on verifiable facts.
-- [ ] Validate the hero at mobile, tablet, and desktop breakpoints.
+- [x] Clarify the product engineering positioning and supporting copy.
+- [x] Evaluate the suggested headline: **“Build products that work beyond launch.”**
+- [x] Use concise supporting copy describing the studio's work with startups and growing businesses.
+- [x] Replace the abstract system-map illustration with actual product imagery or a deliberate, art-directed product composition.
+- [x] Reduce decorative labels and nonessential metadata.
+- [x] Simplify CTA hierarchy and placement.
+- [x] Add a concise credibility statement based only on verifiable facts.
+- [ ] Validate the hero at mobile, tablet, and desktop breakpoints in a real browser.
 
 Suggested supporting copy: “A product engineering studio helping startups and growing businesses design, build, and evolve reliable digital products.”
 
 ### 3.2 Credibility
-- [ ] Add a compact credibility strip.
-- [ ] Show verified client engagements and delivery experience.
-- [ ] Highlight relevant engineering capabilities.
+- [x] Add a compact credibility strip.
+- [x] Show verified client engagements and delivery experience.
+- [x] Highlight relevant engineering capabilities.
 - [ ] Use only verified client names, metrics, and testimonials; omit unsupported claims.
 
 ### 3.3 Selected work
-- [ ] Redesign project cards with consistent image ratios and metadata.
-- [ ] Prioritize Hugged, MagicalStones, and Classes360 where current status and evidence support featuring them.
-- [ ] Use actual product screenshots rather than generic decorative imagery.
-- [ ] Increase the visual prominence of selected flagship work.
-- [ ] Reduce excessive technology labels.
-- [ ] Distinguish client engagements from Strix-owned products and experiments.
-- [ ] Link each selected project to its detailed case study.
+- [x] Redesign project cards with consistent image ratios and metadata.
+- [x] Prioritize Hugged, MagicalStones, and Classes360 where current status and evidence support featuring them.
+- [ ] Add actual product screenshots rather than generic decorative imagery.
+- [x] Increase the visual prominence of selected flagship work.
+- [x] Reduce excessive technology labels.
+- [x] Distinguish client engagements from Strix-owned products and experiments.
+- [ ] Add verified product-interface screenshots and link each selected project to its appropriate case study or product overview.
 
 ### 3.4 Services
-- [ ] Consolidate the current capability categories into four understandable service groups:
+- [x] Consolidate the current capability categories into four understandable service groups:
   1. Product discovery and architecture.
   2. Web and platform engineering.
   3. Mobile application engineering.
@@ -120,21 +120,21 @@ Suggested supporting copy: “A product engineering studio helping startups and 
 - [ ] Link each service group to a detailed service page.
 
 ### 3.5 Process
-- [ ] Present a clear engineering delivery process: Discovery and research → Product definition and architecture → Engineering and validation → Release and evolution.
-- [ ] Remove repetitive engineering-philosophy statements.
+- [x] Present a clear engineering delivery process: Discovery and research → Product definition and architecture → Engineering and validation → Release and evolution.
+- [x] Remove repetitive engineering-philosophy statements.
 
 ### 3.6 Why Strix
-- [ ] Explain direct engineering ownership.
-- [ ] Explain architecture-first decision-making.
-- [ ] Explain transparent delivery.
-- [ ] Explain long-term product support.
-- [ ] Support differentiators with real examples rather than generic assertions.
+- [x] Explain direct engineering ownership.
+- [x] Explain architecture-first decision-making.
+- [x] Explain transparent delivery.
+- [x] Explain long-term product support.
+- [ ] Support each differentiator with specific examples from the case studies.
 
 ### 3.7 Insights and conversion
-- [ ] Feature up to three relevant engineering articles.
-- [ ] Add a strong final CTA.
-- [ ] Make the project inquiry path obvious.
-- [ ] Remove redundant or low-value homepage sections.
+- [x] Feature up to three relevant engineering articles.
+- [x] Add a strong final CTA.
+- [x] Make the project inquiry path obvious.
+- [x] Remove redundant or low-value homepage sections.
 
 **Acceptance criteria**
 - The homepage presents a coherent sequence: positioning → proof → selected work → services → process/differentiation → insights → inquiry.
@@ -143,6 +143,8 @@ Suggested supporting copy: “A product engineering studio helping startups and 
 - The page is responsive and the primary CTA is easy to locate.
 
 **Deliverable:** A focused homepage with a clear commercial narrative.
+
+**Implementation update:** Replaced the abstract system-map hero with an editorial product-engineering statement, simplified the CTA hierarchy, and added a compact credibility strip based on the current project records. The homepage now features Hugged, MagicalStones, and Classes360 with explicit status/ownership labels and concise technology scope; four linked service groups; a four-step delivery process; studio operating principles; three existing engineering articles; and a single final inquiry CTA. Removed the extra embedded Hugged previews from the homepage to avoid repeating the same project surface. The repository does not currently contain the referenced Hugged screenshot assets, and the existing production-systems images are editorial illustrations rather than product UI. Genuine screenshots and browser-based responsive verification remain open. Classes360 is labelled only as a product in development because its ownership is not specified in the current product content.
 
 ## Phase 4 — Portfolio and case studies
 
