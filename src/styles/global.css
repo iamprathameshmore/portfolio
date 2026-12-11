@@ -280,6 +280,55 @@ button,input,textarea,select { font: inherit; }
 .portfolio-contact-card .portfolio-button-primary { display:inline-flex; margin-top:1.25rem; width:100%; }
 .portfolio-contact-card small { display:block; margin-top:1rem; color:var(--portfolio-muted); font-size:9px; }
 
+/* Responsive layouts for the homepage sections. */
+@media (max-width: 900px) {
+  .portfolio-hero-body { grid-template-columns: 1fr minmax(280px, .72fr); gap: 2rem; }
+  .portfolio-hero-copy h1 { font-size: clamp(3rem, 7.5vw, 5.5rem); }
+  .portfolio-stack-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  .portfolio-section,
+  .portfolio-hero,
+  .portfolio-intro-strip { width: calc(100% - 2.25rem); }
+  .portfolio-hero-top,
+  .portfolio-hero-bottom { font-size: 7px; letter-spacing: .1em; }
+  .portfolio-hero-top span:last-child,
+  .portfolio-hero-bottom span:last-child { text-align: right; }
+  .portfolio-hero-body { grid-template-columns: 1fr; padding: 4.2rem 0 3.5rem; gap: 2.5rem; }
+  .portfolio-hero-copy h1 { max-width: 600px; font-size: clamp(3.1rem, 13vw, 5.1rem); }
+  .portfolio-lead { margin-top: 1.2rem; font-size: 14px; }
+  .portfolio-availability { margin-top: 2rem; font-size: 9px; }
+  .portfolio-hero-visual { max-width: 440px; justify-self: center; }
+  .portfolio-intro-strip { grid-template-columns: 1fr auto; gap: .55rem; }
+  .portfolio-intro-strip div { grid-column: 1 / -1; grid-row: 2; font-size: 9px; line-height: 1.7; }
+  .portfolio-intro-strip span { grid-column: 2; grid-row: 1; }
+  .portfolio-section { padding-block: 4.3rem; }
+  .portfolio-section-heading { margin-bottom: 2rem; }
+  .portfolio-section-heading h2 { font-size: clamp(2.35rem, 10vw, 3.8rem); }
+  .portfolio-section-description { font-size: 13px; }
+  .portfolio-project-grid { grid-template-columns: 1fr; gap: 2.6rem; }
+  .portfolio-project-1 { grid-column: auto; display: flex; flex-direction: column; gap: 1.25rem; align-items: stretch; }
+  .portfolio-project-image,
+  .portfolio-project-1 .portfolio-project-image { aspect-ratio: 1.35 / 1; width: 100%; }
+  .portfolio-project-copy h3 { font-size: 2rem; }
+  .portfolio-more-work { grid-template-columns: 1fr; gap: 1.5rem; margin-top: 3rem; }
+  .portfolio-process-grid article { grid-template-columns: 36px 1fr 20px; gap: .8rem; padding: 1.3rem 0; }
+  .portfolio-process-grid p { font-size: 12px; }
+  .portfolio-process-note { display: block; }
+  .portfolio-process-note p { margin-top: .7rem; }
+  .portfolio-capability-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .portfolio-capability-grid article { min-height: 175px; padding: 1rem; }
+  .portfolio-capability-grid h3 { font-size: 15px; }
+  .portfolio-capability-grid p { font-size: 11px; }
+  .portfolio-stack-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .portfolio-stack-grid article { min-height: 105px; padding: .8rem; }
+  .portfolio-stack-grid article > div { gap: .7rem; }
+  .portfolio-journal-grid > a { grid-template-columns: 30px 1fr 20px; gap: .7rem; }
+  .portfolio-journal-grid strong { font-size: 13px; }
+  .portfolio-contact-inner { grid-template-columns: 1fr; gap: 2rem; }
+  .portfolio-contact-inner h2 { font-size: clamp(3rem, 13vw, 4.8rem); }
+}
+
 /* Shared site shell: header, navigation, and footer */
 .site-header {
   position: sticky;
